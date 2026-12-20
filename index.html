@@ -10,11 +10,8 @@
   body {
     font-family:'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
     background:linear-gradient(180deg,#fde2e4 0%,#e2f0cb 35%,#c8e7ff 70%,#ffe5ec 100%);
-    color:#4a3f55;
-    text-align:center;
-    padding:18px 12px 70px;
-    position:relative;
-    overflow-y:auto;
+    color:#4a3f55; text-align:center; padding:18px 12px 70px;
+    position:relative; overflow-y:auto;
   }
   .snow {
     position:fixed; top:-10px; color:#fff; pointer-events:none;
@@ -33,426 +30,270 @@
   .section {
     position:relative; z-index:2;
     background:rgba(255,255,255,0.82);
-    border:3px solid #ffd6e0;
-    border-radius:26px;
-    padding:20px 16px;
-    margin:20px auto;
-    max-width:480px;
+    border:3px solid #ffd6e0; border-radius:26px;
+    padding:20px 16px; margin:20px auto; max-width:480px;
     box-shadow:0 10px 30px rgba(255,182,193,0.35), 0 0 0 6px rgba(255,255,255,0.4);
     backdrop-filter:blur(6px);
   }
   h2 {
-    font-size:1.3rem;
-    margin-bottom:12px;
-    color:#ff6b9d;
-    text-shadow:1px 1px 0 #fff;
-    letter-spacing:0.3px;
+    font-size:1.3rem; margin-bottom:12px; color:#ff6b9d;
+    text-shadow:1px 1px 0 #fff; letter-spacing:0.3px;
   }
   p { font-size:0.98rem; line-height:1.5; color:#5a4a6a; }
   .btn {
     font-family:inherit; font-weight:bold; font-size:1rem;
-    padding:12px 24px;
-    border:3px solid #fff;
-    border-radius:40px;
-    cursor:pointer;
+    padding:12px 24px; border:3px solid #fff; border-radius:40px;
+    cursor:pointer; margin:7px 5px; transition:transform .1s, box-shadow .1s;
+    color:#fff; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
     box-shadow:0 5px 0 rgba(255,107,157,0.4), 0 6px 12px rgba(0,0,0,0.08);
-    margin:7px 5px;
-    transition:transform .1s, box-shadow .1s;
-    color:#fff;
-    background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
   }
-  .btn:active {
-    transform:translateY(4px);
-    box-shadow:0 1px 0 rgba(255,107,157,0.4);
-  }
+  .btn:active { transform:translateY(4px); box-shadow:0 1px 0 rgba(255,107,157,0.4); }
   .btn.yellow {
-    background:linear-gradient(135deg,#ffe29a,#ffc94d);
-    color:#5a4a6a;
+    background:linear-gradient(135deg,#ffe29a,#ffc94d); color:#5a4a6a;
     box-shadow:0 5px 0 rgba(255,201,77,0.5);
   }
   .btn.green {
-    background:linear-gradient(135deg,#b8e994,#7ed6a5);
-    color:#2d5a3d;
+    background:linear-gradient(135deg,#b8e994,#7ed6a5); color:#2d5a3d;
     box-shadow:0 5px 0 rgba(126,214,165,0.5);
   }
   .btn.blue {
-    background:linear-gradient(135deg,#a8d8ff,#6bb8ff);
-    color:#1f3d5c;
+    background:linear-gradient(135deg,#a8d8ff,#6bb8ff); color:#1f3d5c;
     box-shadow:0 5px 0 rgba(107,184,255,0.5);
   }
   .btn.grey {
-    background:linear-gradient(135deg,#d8d0e0,#b8aac8);
-    color:#fff;
+    background:linear-gradient(135deg,#d8d0e0,#b8aac8); color:#fff;
     box-shadow:0 5px 0 rgba(184,170,200,0.5);
   }
-.santa-stage {
-  font-size:4.8rem;
-  margin:12px 0;
-  transition:transform .25s;
-  filter:drop-shadow(0 6px 10px rgba(255,107,157,0.3));
-}
-.santa-stage.shake { animation:shake .35s; }
-@keyframes shake {
-  0%,100%{transform:translateX(0)}
-  25%{transform:translateX(-8px) rotate(-3deg)}
-  50%{transform:translateX(8px) rotate(3deg)}
-  75%{transform:translateX(-5px)}
-}
-.santa-msg {
-  min-height:44px;
-  font-weight:bold;
-  color:#ff6b9d;
-  margin:10px 0;
-  font-size:1.02rem;
-}
-.scanner-bar {
-  height:20px;
-  background:#ffe5ec;
-  border-radius:20px;
-  overflow:hidden;
-  border:2px solid #ffb6c1;
-  margin:12px 0;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,0.06);
-}
-.scanner-fill {
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#ff9ec4,#ffd93d,#b8e994);
-  transition:width 2.4s ease;
-  border-radius:20px;
-}
-.gift {
-  font-size:5.2rem;
-  cursor:pointer;
-  display:inline-block;
-  transition:transform .15s;
-  user-select:none;
-  filter:drop-shadow(0 8px 12px rgba(255,107,157,0.3));
-}
-.gift.shake { animation:giftShake .4s; }
-@keyframes giftShake {
-  0%,100%{transform:rotate(0) scale(1)}
-  25%{transform:rotate(-14deg) scale(1.06)}
-  50%{transform:rotate(14deg) scale(1.06)}
-  75%{transform:rotate(-8deg) scale(1.03)}
-}
-.gift.open { animation:giftOpen .7s forwards; }
-@keyframes giftOpen {
-  0%{transform:scale(1)}
-  50%{transform:scale(1.5) rotate(12deg)}
-  100%{transform:scale(1.25) rotate(0)}
-}
-.question-box { position:relative; min-height:180px; }
-#noBtn {
-  position:absolute;
-  background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
-  color:#fff;
-  border:3px solid #fff;
-  border-radius:40px;
-  padding:12px 26px;
-  font-family:inherit;
-  font-weight:bold;
-  font-size:1rem;
-  box-shadow:0 5px 0 rgba(255,107,157,0.4);
-  transition:left .12s, top .12s;
-  z-index:50;
-}
-.no-msg {
-  min-height:44px;
-  color:#ff6b9d;
-  font-weight:bold;
-  margin-top:10px;
-  font-size:1rem;
-}
-.popup-layer { position:fixed; inset:0; z-index:800; pointer-events:none; }
-.mini-popup {
-  position:fixed;
-  background:linear-gradient(135deg,#fff,#fff5f8);
-  color:#5a4a6a;
-  border:3px solid #ffb6c1;
-  border-radius:16px;
-  padding:12px 16px;
-  font-size:0.9rem;
-  font-weight:bold;
-  box-shadow:0 8px 20px rgba(255,107,157,0.35);
-  pointer-events:auto;
-  animation:popIn .3s;
-  max-width:200px;
-}
-@keyframes popIn {
-  from{transform:scale(0.3); opacity:0}
-  to{transform:scale(1); opacity:1}
-}
-.mini-popup button {
-  margin-top:8px;
-  background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
-  color:#fff;
-  border:none;
-  border-radius:20px;
-  padding:5px 14px;
-  font-family:inherit;
-  font-weight:bold;
-  font-size:0.8rem;
-  cursor:pointer;
-  box-shadow:0 3px 0 rgba(255,107,157,0.4);
-}
+  .santa-stage {
+    font-size:4.8rem; margin:12px 0; transition:transform .25s;
+    filter:drop-shadow(0 6px 10px rgba(255,107,157,0.3));
+  }
+  .santa-stage.shake { animation:shake .35s; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px) rotate(-3deg)}
+    50%{transform:translateX(8px) rotate(3deg)} 75%{transform:translateX(-5px)}
+  }
+  .santa-msg {
+    min-height:44px; font-weight:bold; color:#ff6b9d;
+    margin:10px 0; font-size:1.02rem;
+  }
+  .scanner-bar {
+    height:20px; background:#ffe5ec; border-radius:20px; overflow:hidden;
+    border:2px solid #ffb6c1; margin:12px 0;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .scanner-fill {
+    height:100%; width:0%; border-radius:20px;
+    background:linear-gradient(90deg,#ff9ec4,#ffd93d,#b8e994);
+    transition:width 2.4s ease;
+  }
+  .gift {
+    font-size:5.2rem; cursor:pointer; display:inline-block;
+    transition:transform .15s; user-select:none;
+    filter:drop-shadow(0 8px 12px rgba(255,107,157,0.3));
+  }
+  .gift.shake { animation:giftShake .4s; }
+  @keyframes giftShake {
+    0%,100%{transform:rotate(0) scale(1)} 25%{transform:rotate(-14deg) scale(1.06)}
+    50%{transform:rotate(14deg) scale(1.06)} 75%{transform:rotate(-8deg) scale(1.03)}
+  }
+  .gift.open { animation:giftOpen .7s forwards; }
+  @keyframes giftOpen {
+    0%{transform:scale(1)} 50%{transform:scale(1.5) rotate(12deg)}
+    100%{transform:scale(1.25) rotate(0)}
+  }
+  .question-box { position:relative; min-height:180px; }
+  #noBtn {
+    position:absolute; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
+    color:#fff; border:3px solid #fff; border-radius:40px;
+    padding:12px 26px; font-family:inherit; font-weight:bold; font-size:1rem;
+    box-shadow:0 5px 0 rgba(255,107,157,0.4);
+    transition:left .12s, top .12s; z-index:50;
+  }
+  .no-msg {
+    min-height:44px; color:#ff6b9d; font-weight:bold;
+    margin-top:10px; font-size:1rem;
+  }
+  .popup-layer { position:fixed; inset:0; z-index:800; pointer-events:none; }
+  .mini-popup {
+    position:fixed; background:linear-gradient(135deg,#fff,#fff5f8);
+    color:#5a4a6a; border:3px solid #ffb6c1; border-radius:16px;
+    padding:12px 16px; font-size:0.9rem; font-weight:bold;
+    box-shadow:0 8px 20px rgba(255,107,157,0.35);
+    pointer-events:auto; animation:popIn .3s; max-width:200px;
+  }
+  @keyframes popIn {
+    from{transform:scale(0.3); opacity:0} to{transform:scale(1); opacity:1}
+  }
+  .mini-popup button {
+    margin-top:8px; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
+    color:#fff; border:none; border-radius:20px;
+    padding:5px 14px; font-family:inherit; font-weight:bold;
+    font-size:0.8rem; cursor:pointer;
+    box-shadow:0 3px 0 rgba(255,107,157,0.4);
+  }
 .scratch-wrap {
-  position:relative;
-  width:100%;
-  max-width:320px;
-  height:160px;
-  margin:12px auto;
-  border-radius:20px;
-  overflow:hidden;
-  border:3px solid #ffb6c1;
-  background:#fff;
+  position:relative; width:100%; max-width:320px; height:160px;
+  margin:12px auto; border-radius:20px; overflow:hidden;
+  border:3px solid #ffb6c1; background:#fff;
   box-shadow:0 8px 20px rgba(255,107,157,0.25);
 }
 .scratch-reveal {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:16px;
-  color:#5a4a6a;
-  font-weight:bold;
-  font-size:1rem;
-  text-align:center;
+  position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; padding:16px; color:#5a4a6a;
+  font-weight:bold; font-size:1rem; text-align:center;
   background:linear-gradient(135deg,#fff0f5,#ffe4ec);
   line-height:1.45;
 }
 #scratchCanvas {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  cursor:crosshair;
-  touch-action:none;
+  position:absolute; inset:0; width:100%; height:100%;
+  cursor:crosshair; touch-action:none;
 }
 .env-row {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin-top:6px;
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:12px; margin-top:6px;
 }
 .envelope {
   background:linear-gradient(135deg,#fff,#fff5f8);
-  color:#5a4a6a;
-  border:3px solid #ffb6c1;
-  border-radius:16px;
-  padding:16px 12px;
-  width:135px;
-  font-size:0.85rem;
-  font-weight:bold;
-  cursor:pointer;
+  color:#5a4a6a; border:3px solid #ffb6c1; border-radius:16px;
+  padding:16px 12px; width:135px; font-size:0.85rem;
+  font-weight:bold; cursor:pointer;
   box-shadow:0 5px 0 #ffb6c1, 0 8px 15px rgba(255,107,157,0.2);
-  transition:transform .15s;
-  line-height:1.35;
+  transition:transform .15s; line-height:1.35;
 }
 .envelope:active { transform:scale(0.94) translateY(3px); }
 .env-content {
-  display:none;
-  margin-top:14px;
+  display:none; margin-top:14px;
   background:linear-gradient(135deg,#fff,#fff5f8);
-  color:#5a4a6a;
-  border-radius:16px;
-  padding:14px;
-  font-size:0.93rem;
-  border:2px dashed #ff9ec4;
-  line-height:1.5;
+  color:#5a4a6a; border-radius:16px; padding:14px;
+  font-size:0.93rem; border:2px dashed #ff9ec4; line-height:1.5;
 }
 .env-content.show { display:block; animation:popIn .3s; }
-.wheel-wrap {
-  position:relative;
-  width:230px;
-  height:230px;
-  margin:12px auto;
-}
+.wheel-wrap { position:relative; width:230px; height:230px; margin:12px auto; }
 #wheelCanvas {
-  width:100%;
-  height:100%;
-  border-radius:50%;
+  width:100%; height:100%; border-radius:50%;
   border:6px solid #fff;
   box-shadow:0 0 25px rgba(255,107,157,0.4), 0 8px 20px rgba(0,0,0,0.12);
 }
 .wheel-pointer {
-  position:absolute;
-  top:-14px;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:1.9rem;
-  z-index:5;
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  font-size:1.9rem; z-index:5;
   filter:drop-shadow(0 3px 5px rgba(0,0,0,0.2));
 }
 .wheel-result {
-  min-height:48px;
-  margin-top:12px;
-  font-weight:bold;
-  color:#ff6b9d;
-  font-size:1rem;
-  line-height:1.4;
+  min-height:48px; margin-top:12px; font-weight:bold;
+  color:#ff6b9d; font-size:1rem; line-height:1.4;
 }
 .voice-target {
-  font-size:1.12rem;
-  font-weight:bold;
-  color:#ff6b9d;
+  font-size:1.12rem; font-weight:bold; color:#ff6b9d;
   background:linear-gradient(135deg,#fff0f5,#ffe4ec);
-  padding:14px;
-  border-radius:16px;
-  margin:12px 0;
-  min-height:56px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:2px dashed #ffb6c1;
-  line-height:1.4;
+  padding:14px; border-radius:16px; margin:12px 0;
+  min-height:56px; display:flex; align-items:center;
+  justify-content:center; border:2px dashed #ffb6c1; line-height:1.4;
 }
 .voice-status {
-  min-height:44px;
-  color:#7ed6a5;
-  font-weight:bold;
-  margin-top:10px;
-  font-size:0.98rem;
+  min-height:44px; color:#7ed6a5; font-weight:bold;
+  margin-top:10px; font-size:0.98rem;
 }
 .timer-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin:14px 0;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:10px; margin:14px 0;
 }
 .timer-box {
   background:linear-gradient(135deg,#fff0f5,#ffe4ec);
-  border-radius:16px;
-  padding:12px 4px;
+  border-radius:16px; padding:12px 4px;
   border:2px solid #ffb6c1;
   box-shadow:0 4px 10px rgba(255,107,157,0.15);
 }
-.timer-num {
-  font-size:1.5rem;
-  font-weight:bold;
-  color:#ff6b9d;
+.timer-num { font-size:1.5rem; font-weight:bold; color:#ff6b9d; }
+.timer-label { font-size:0.72rem; color:#8a7a9a; font-weight:bold; }
+.trap-btn {
+  background:linear-gradient(135deg,#ff8a8a,#ff4d4d) !important;
+  font-size:1.15rem !important; animation:pulse 1s infinite;
+  box-shadow:0 5px 0 rgba(255,77,77,0.5) !important;
 }
-.timer-label {
-  font-size:0.72rem;
-  color:#8a7a9a;
-  font-weight:bold;
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+.countdown {
+  font-size:3rem; font-weight:bold; color:#ff6b9d;
+  min-height:80px; display:flex; align-items:center;
+  justify-content:center; text-shadow:2px 2px 0 #fff;
 }
-  .trap-btn {
-    background:linear-gradient(135deg,#ff8a8a,#ff4d4d) !important;
-    font-size:1.15rem !important;
-    animation:pulse 1s infinite;
-    box-shadow:0 5px 0 rgba(255,77,77,0.5) !important;
-  }
-  @keyframes pulse {
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.07)}
-  }
-  .countdown {
-    font-size:3rem;
-    font-weight:bold;
-    color:#ff6b9d;
-    min-height:80px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-shadow:2px 2px 0 #fff;
-  }
-  .boom {
-    font-size:2.6rem;
-    animation:boomShake .5s;
-  }
-  @keyframes boomShake {
-    0%,100%{transform:translate(0,0)}
-    20%{transform:translate(-10px,5px) rotate(-5deg)}
-    40%{transform:translate(10px,-5px) rotate(5deg)}
-    60%{transform:translate(-8px,3px) rotate(-3deg)}
-    80%{transform:translate(8px,-3px) rotate(3deg)}
-  }
+.boom { font-size:2.6rem; animation:boomShake .5s; }
+@keyframes boomShake {
+  0%,100%{transform:translate(0,0)} 20%{transform:translate(-10px,5px) rotate(-5deg)}
+  40%{transform:translate(10px,-5px) rotate(5deg)}
+  60%{transform:translate(-8px,3px) rotate(-3deg)}
+  80%{transform:translate(8px,-3px) rotate(3deg)}
+}
   .certificate {
     background:linear-gradient(135deg,#fff8e1,#ffe0b2,#ffd6e0);
-    color:#5a4a6a;
-    border:5px double #ffb6c1;
-    border-radius:20px;
-    padding:22px 16px;
-    margin:12px auto;
-    max-width:350px;
+    color:#5a4a6a; border:5px double #ffb6c1; border-radius:20px;
+    padding:22px 16px; margin:12px auto; max-width:350px;
     font-family:'Georgia', serif;
-    box-shadow:0 10px 25px rgba(255,107,157,0.35);
-    position:relative;
+    box-shadow:0 10px 25px rgba(255,107,157,0.35); position:relative;
   }
   .certificate::before {
-    content:"";
-    position:absolute;
-    inset:8px;
-    border:2px dashed #ff9ec4;
-    border-radius:14px;
-    pointer-events:none;
+    content:""; position:absolute; inset:8px;
+    border:2px dashed #ff9ec4; border-radius:14px; pointer-events:none;
   }
   .certificate h3 {
-    font-size:1.08rem;
-    color:#ff6b9d;
-    margin-bottom:10px;
-    letter-spacing:1.5px;
+    font-size:1.08rem; color:#ff6b9d; margin-bottom:10px; letter-spacing:1.5px;
   }
   .certificate .cert-name {
-    font-size:1.5rem;
-    font-weight:bold;
-    color:#ff6b9d;
-    margin:12px 0;
-    text-decoration:underline;
-    text-decoration-color:#ffb6c1;
+    font-size:1.5rem; font-weight:bold; color:#ff6b9d; margin:12px 0;
+    text-decoration:underline; text-decoration-color:#ffb6c1;
     text-decoration-style:wavy;
   }
   .certificate .cert-seal {
-    font-size:2.6rem;
-    margin-top:12px;
+    font-size:2.6rem; margin-top:12px;
     filter:drop-shadow(0 3px 5px rgba(255,201,77,0.5));
   }
   .certificate .cert-small {
-    font-size:0.75rem;
-    color:#8a7a9a;
-    margin-top:8px;
-    font-style:italic;
+    font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
   }
-  .wa-box {
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    margin-top:14px;
+  .rotate-stage {
+    font-size:4rem; margin:14px 0; transition:transform .4s;
+    display:inline-block;
   }
+  .rotate-status {
+    min-height:48px; font-weight:bold; color:#ff6b9d;
+    margin-top:10px; font-size:1rem;
+  }
+  .reel-embed { margin:12px auto; max-width:340px; border-radius:16px; overflow:hidden; }
+  .reel-embed .instagram-media {
+    margin:0 auto !important; min-width:100% !important;
+    max-width:100% !important; border-radius:16px !important;
+  }
+  .song-card {
+    background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+    border:2px solid #ffb6c1; border-radius:16px;
+    padding:10px; margin:12px 0;
+    box-shadow:0 4px 12px rgba(255,107,157,0.15);
+  }
+  .screen-shake { animation:screenShake .4s; }
+  @keyframes screenShake {
+    0%,100%{transform:translate(0,0)} 20%{transform:translate(-8px,4px) rotate(-1deg)}
+    40%{transform:translate(8px,-4px) rotate(1deg)}
+    60%{transform:translate(-6px,3px) rotate(-0.5deg)}
+    80%{transform:translate(6px,-3px) rotate(0.5deg)}
+  }
+  .wa-box { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
   .wa-box textarea {
-    font-family:inherit;
-    font-size:0.95rem;
-    padding:12px;
-    border-radius:16px;
-    border:2px solid #ffb6c1;
-    resize:none;
-    height:90px;
-    color:#5a4a6a;
-    background:#fff5f8;
-    outline:none;
+    font-family:inherit; font-size:0.95rem; padding:12px;
+    border-radius:16px; border:2px solid #ffb6c1; resize:none;
+    height:90px; color:#5a4a6a; background:#fff5f8; outline:none;
   }
   .wa-box textarea:focus {
-    border-color:#ff6b9d;
-    box-shadow:0 0 0 4px rgba(255,107,157,0.15);
+    border-color:#ff6b9d; box-shadow:0 0 0 4px rgba(255,107,157,0.15);
   }
   .wa-box button {
-    background:linear-gradient(135deg,#7ed6a5,#25D366);
-    color:#fff;
-    border:3px solid #fff;
-    border-radius:30px;
-    padding:12px 22px;
-    font-family:inherit;
-    font-weight:bold;
-    font-size:1rem;
-    cursor:pointer;
+    background:linear-gradient(135deg,#7ed6a5,#25D366); color:#fff;
+    border:3px solid #fff; border-radius:30px; padding:12px 22px;
+    font-family:inherit; font-weight:bold; font-size:1rem; cursor:pointer;
     box-shadow:0 5px 0 rgba(37,211,102,0.4);
   }
   .wa-box button:active {
-    transform:translateY(4px);
-    box-shadow:0 1px 0 rgba(37,211,102,0.4);
+    transform:translateY(4px); box-shadow:0 1px 0 rgba(37,211,102,0.4);
   }
   .hidden { display:none !important; }
   .fade-in { animation:fadeIn .6s; }
@@ -507,7 +348,6 @@
   <button class="btn blue" id="compBtn">Click to see your best quality ✨</button>
   <p id="compText" style="margin-top:12px;font-weight:bold;color:#ff6b9d;min-height:44px;"></p>
 </div>
-
 <!-- 6. DO NOT PRESS -->
 <div class="section hidden" id="s6">
   <h2>🚨 Do NOT Press</h2>
@@ -577,9 +417,73 @@
   </div>
   <button class="btn yellow" id="certNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
-
-<!-- 13. FRIENDSHIP TIMER -->
+<!-- 13. ROTATE DRAMA -->
 <div class="section hidden" id="s13">
+  <h2>🔄 Rotate Drama</h2>
+  <p id="rotateInstruction">Hold your phone straight... get ready!</p>
+  <div class="rotate-stage" id="rotateStage">📱</div>
+  <button class="btn blue" id="rotateStartBtn">Start Challenge 🔄</button>
+  <div class="rotate-status" id="rotateStatus"></div>
+</div>
+
+<!-- 14. INSTAGRAM REEL -->
+<div class="section hidden" id="s14">
+  <h2>📸 Instagram Reel</h2>
+  <p>Watch this... it's about you 😏</p>
+  <div class="reel-embed">
+    <blockquote class="instagram-media"
+      data-instgrm-captioned
+      data-instgrm-permalink="https://www.instagram.com/p/DWV4RkciPq0/"
+      data-instgrm-version="14">
+    </blockquote>
+  </div>
+  <p style="margin-top:10px;font-weight:bold;color:#ff6b9d;">
+    "Look at this... it's literally about you 😏"
+  </p>
+  <button class="btn yellow" id="reelNextBtn">Next ➡</button>
+</div>
+
+<!-- 15. SONG COMPARISON -->
+<div class="section hidden" id="s15">
+  <h2>🎵 Song Comparison</h2>
+  <p>These songs remind me of you 🎧</p>
+  <div class="song-card">
+    <p style="font-weight:bold;color:#ff6b9d;">Song 1</p>
+    <iframe style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/2eAvDnpXP5W0cVtiI0PUxV?utm_source=generator"
+      width="100%" height="152" frameBorder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"></iframe>
+  </div>
+  <div class="song-card">
+    <p style="font-weight:bold;color:#ff6b9d;">Song 2</p>
+    <iframe style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/6IRaKuvi0xSlVtVYfjfRTG?utm_source=generator"
+      width="100%" height="152" frameBorder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"></iframe>
+  </div>
+  <p style="margin-top:10px;font-style:italic;color:#8a7a9a;">
+    "These songs = the ones that remind me of you 🎶"
+  </p>
+  <button class="btn green" id="songNextBtn">Next ➡</button>
+</div>
+
+<!-- 16. CUTE-PARESHAN -->
+<div class="section hidden" id="s16">
+  <h2>😈 Cute-Pareshan Zone</h2>
+  <p>Tap the button below. I dare you. 😏</p>
+  <button class="btn" id="tapCounterBtn">Tap Me! 😜</button>
+  <p id="tapCounterText" style="margin-top:10px;font-weight:bold;color:#ff6b9d;min-height:40px;"></p>
+  <button class="btn yellow" id="fakeErrorBtn">Click for a Surprise 🎁</button>
+  <p id="fakeErrorText" style="margin-top:10px;font-weight:bold;color:#ff6b9d;min-height:40px;"></p>
+  <button class="btn blue" id="confettiBtn">Tap for Confetti 🎉</button>
+  <button class="btn green" id="shakeBtn">Shake Screen 📳</button>
+  <button class="btn yellow" id="cuteNextBtn" style="margin-top:14px;">Next ➡</button>
+</div>
+
+<!-- 17. FRIENDSHIP TIMER (LAST) -->
+<div class="section hidden" id="s17">
   <h2>⏱️ Friendship Timer</h2>
   <p>We've been friends for:</p>
   <div class="timer-grid">
@@ -592,8 +496,8 @@
   <button class="btn green" id="timerNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
 
-<!-- 14. WHATSAPP -->
-<div class="section hidden" id="s14">
+<!-- 18. WHATSAPP (VERY LAST) -->
+<div class="section hidden" id="s18">
   <h2>💬 Send Me Your Reaction</h2>
   <p>Reply on WhatsApp to let me know what you think 😜</p>
   <div class="wa-box">
@@ -601,11 +505,11 @@
     <button id="waBtn">Send on WhatsApp 📲</button>
   </div>
 </div>
+
 <script>
 const HER_NAME = "Haley";
 const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
-
 /* SNOW */
 for (let i = 0; i < 40; i++) {
   const s = document.createElement("div");
@@ -924,6 +828,7 @@ document.querySelectorAll(".envelope").forEach(env => {
     }
   });
 });
+
 /* 9. WHEEL */
 const wheelCanvas = document.getElementById("wheelCanvas");
 const wCtx = wheelCanvas.getContext("2d");
@@ -1048,8 +953,163 @@ document.getElementById("certName").textContent = HER_NAME;
 document.getElementById("certNextBtn").addEventListener("click", () => {
   showSection("s13");
 });
+/* 13. ROTATE DRAMA */
+const rotateStage = document.getElementById("rotateStage");
+const rotateInstruction = document.getElementById("rotateInstruction");
+const rotateStatus = document.getElementById("rotateStatus");
+const rotateStartBtn = document.getElementById("rotateStartBtn");
 
-/* 13. FRIENDSHIP TIMER */
+let rotateActive = false;
+let rotateStep = 0;
+let rotateLastAlpha = null;
+let rotateLastDir = null;
+let rotate360Accum = 0;
+
+const rotateSteps = [
+  { text: "Rotate 90° (landscape) → Go!", need: "landscape" },
+  { text: "Back 90° (portrait) → Again!", need: "portrait" },
+  { text: "Rotate 90° again (landscape) → Go!", need: "landscape" },
+  { text: "Back 90° (portrait) → Now spin 360°!", need: "portrait" },
+  { text: "Now spin 360° and come back to the same spot!", need: "360" }
+];
+
+function vibrate(ms) {
+  if (navigator.vibrate) navigator.vibrate(ms);
+}
+
+function getOrientation() {
+  return (Math.abs(window.orientation) === 90) ? "landscape" : "portrait";
+}
+
+rotateStartBtn.addEventListener("click", () => {
+  rotateActive = true;
+  rotateStep = 0;
+  rotate360Accum = 0;
+  rotateStartBtn.classList.add("hidden");
+  rotateStatus.textContent = "Get ready...";
+  rotateInstruction.textContent = rotateSteps[0].text;
+  rotateStage.textContent = "📱";
+  rotateStage.style.transform = "rotate(0deg)";
+  vibrate(100);
+  setTimeout(() => {
+    rotateInstruction.textContent = rotateSteps[0].text;
+    rotateStatus.textContent = "Move your phone!";
+  }, 800);
+});
+
+window.addEventListener("deviceorientation", (e) => {
+  if (!rotateActive) return;
+  const beta = e.beta;
+  const alpha = e.alpha;
+  if (beta === null) return;
+
+  if (rotateSteps[rotateStep]?.need === "360") {
+    if (rotateLastAlpha !== null) {
+      let delta = alpha - rotateLastAlpha;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      rotate360Accum += Math.abs(delta);
+    }
+    rotateLastAlpha = alpha;
+    rotateStatus.textContent = `Spinning... ${Math.min(360, Math.round(rotate360Accum))}° / 360°`;
+    if (rotate360Accum >= 350) {
+      rotateActive = false;
+      rotateStatus.textContent = "🎉 Perfect! You did it!";
+      vibrate([100, 50, 100]);
+      setTimeout(() => showSection("s14"), 1500);
+    }
+    return;
+  }
+
+  const currentOrientation = getOrientation();
+  const target = rotateSteps[rotateStep]?.need;
+
+  if (target === currentOrientation && rotateLastDir !== currentOrientation) {
+    rotateLastDir = currentOrientation;
+    vibrate(150);
+    rotateStep++;
+    if (rotateStep >= rotateSteps.length) {
+      rotateActive = false;
+      rotateStatus.textContent = "🎉 Challenge complete!";
+      setTimeout(() => showSection("s14"), 1500);
+      return;
+    }
+    rotateInstruction.textContent = rotateSteps[rotateStep].text;
+    rotateStage.style.transform = `rotate(${currentOrientation === "landscape" ? 90 : 0}deg)`;
+    rotateLastAlpha = null;
+    rotate360Accum = 0;
+  }
+});
+
+/* 14. INSTAGRAM REEL */
+document.getElementById("reelNextBtn").addEventListener("click", () => {
+  showSection("s15");
+});
+
+/* 15. SONG COMPARISON */
+document.getElementById("songNextBtn").addEventListener("click", () => {
+  showSection("s16");
+});
+
+/* 16. CUTE-PARESHAN */
+let tapCount = 0;
+const tapMessages = [
+  "Seriously? Again? 😏",
+  "You're really persistent, huh? 😂",
+  "Okay okay, you win — you're cute! 🥰",
+  "Stop tapping! This button has feelings too 😤",
+  "Fine, one more tap... just kidding! 😜",
+  "You know what? You're actually adorable 💕",
+  "This is getting out of hand 😂"
+];
+document.getElementById("tapCounterBtn").addEventListener("click", () => {
+  tapCount++;
+  const msg = tapMessages[Math.min(tapCount - 1, tapMessages.length - 1)];
+  document.getElementById("tapCounterText").textContent =
+    `Taps: ${tapCount} — ${msg}`;
+  vibrate(50);
+  if (tapCount >= 7) {
+    document.getElementById("tapCounterText").textContent =
+      `Taps: ${tapCount} — Okay, you win! 🏆`;
+  }
+});
+
+document.getElementById("fakeErrorBtn").addEventListener("click", () => {
+  const errors = [
+    "⚠️ Error 404: Cuteness not found — oh wait, it's you! 😅",
+    "⚠️ System overload: Too much drama detected 🎭",
+    "⚠️ Warning: Overthinking detected. Please smile to continue 😊"
+  ];
+  document.getElementById("fakeErrorText").textContent =
+    errors[Math.floor(Math.random() * errors.length)];
+  vibrate(80);
+});
+
+document.getElementById("confettiBtn").addEventListener("click", () => {
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart-trail";
+    h.textContent = ["🎉","🎊","✨","💕","🌸","⭐"][Math.floor(Math.random()*6)];
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.top = Math.random() * window.innerHeight + "px";
+    h.style.position = "fixed";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1200);
+  }
+  vibrate([50, 50, 50]);
+});
+
+document.getElementById("shakeBtn").addEventListener("click", () => {
+  document.body.classList.add("screen-shake");
+  vibrate([100, 50, 100, 50, 100]);
+  setTimeout(() => document.body.classList.remove("screen-shake"), 500);
+});
+
+document.getElementById("cuteNextBtn").addEventListener("click", () => {
+  showSection("s17");
+});
+
+/* 17. FRIENDSHIP TIMER */
 const startDate = new Date(FRIENDSHIP_START);
 function updateTimer() {
   const now = new Date();
@@ -1066,16 +1126,25 @@ function updateTimer() {
 updateTimer();
 setInterval(updateTimer, 1000);
 document.getElementById("timerNextBtn").addEventListener("click", () => {
-  showSection("s14");
+  showSection("s18");
 });
 
-/* 14. WHATSAPP */
+/* 18. WHATSAPP */
 const waBtn = document.getElementById("waBtn");
 const waText = document.getElementById("waText");
 waBtn.addEventListener("click", () => {
   const msg = waText.value.trim() || "OMG this website is the best! 😂";
   const url = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank");
+});
+
+/* INSTAGRAM EMBED LOADER */
+const igScript = document.createElement("script");
+igScript.async = true;
+igScript.src = "//www.instagram.com/embed.js";
+document.body.appendChild(igScript);
+window.addEventListener("load", () => {
+  if (window.instgrm) window.instgrm.Embeds.process();
 });
 </script>
 
