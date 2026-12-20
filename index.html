@@ -417,14 +417,185 @@
   </div>
   <button class="btn yellow" id="certNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
-<!-- 13. ROTATE DRAMA -->
-<div class="section hidden" id="s13">
-  <h2>🔄 Rotate Drama</h2>
-  <p id="rotateInstruction">Rotate your phone for a surprise! 🔄</p>
-  <div class="rotate-stage" id="rotateStage">📱</div>
-  <button class="btn blue" id="rotateStartBtn">Start Challenge 🔄</button>
-  <div class="rotate-status" id="rotateStatus"></div>
-</div>
+ 
+/* 13. TIC TAC TOE — AUTO BOT, 3 ROUNDS */
+const tttCells = document.querySelectorAll(".ttt-cell");
+const tttRoundText = document.getElementById("tttRoundText");
+const tttStatus = document.getElementById("tttStatus");
+const tttNextRoundBtn = document.getElementById("tttNextRoundBtn");
+
+let tttRound = 1;
+let tttBoardState = ["","","","","","","","",""];
+let tttPlayerTurn = true;
+let tttGameOver = false;
+
+const winPatterns = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+function tttReset(round) {
+  tttBoardState = ["","","","","","","","",""];
+  tttPlayerTurn = true;
+  tttGameOver = false;
+  tttRound = round;
+  tttRoundText.textContent = `Round ${round} of 3`;
+  tttStatus.textContent = round === 1 ? "Your turn! Tap a box 😊" :
+                          round === 2 ? "Your turn again! 😏" :
+                          "Final round — good luck! 😈";
+  tttNextRoundBtn.style.display = "none";
+  tttCells.forEach(c => {
+    c.textContent = "";
+    c.classList.remove("x","o","win","disabled");
+  });
+}
+
+function tttCheckWinner() {
+  for (let p of winPatterns) {
+    const [a,b,c] = p;
+    if (tttBoardState[a] && tttBoardState[a] === tttBoardState[b] && tttBoardState[a] === tttBoardState[c]) {
+      return { winner: tttBoardState[a], pattern: p };
+    }
+  }
+  if (tttBoardState.every(v => v !== "")) return { winner: "draw", pattern: null };
+  return null;
+}
+
+function tttEndRound(result) {
+  tttGameOver = true;
+  tttCells.forEach(c => c.classList.add("disabled"));
+  if (result.pattern) result.pattern.forEach(i => tttCells[i].classList.add("win"));
+
+  if (result.winner === "X") {
+    tttStatus.textContent = `🎉 You won Round ${tttRound}!`;
+    if (tttRound < 3) {
+      tttNextRoundBtn.style.display = "inline-block";
+      tttNextRoundBtn.textContent = "Next Round ➡";
+      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+    } else {
+      tttStatus.textContent = "🎉 You won!";
+      setTimeout(() => showSection("s14"), 1800);
+    }
+  } else if (result.winner === "O") {
+    tttStatus.textContent = `😈 I won Round ${tttRound}!`;
+    if (tttRound === 3) {
+      setTimeout(() => {
+        const p = document.createElement("div");
+        p.className = "mini-popup";
+        p.style.left = "50%";
+        p.style.top = "50%";
+        p.style.transform = "translate(-50%,-50%)";
+        p.style.maxWidth = "260px";
+        p.style.zIndex = "900";
+        p.innerHTML = `Just forgot about it... let's move on to next 😏<br><button>Okay ➡</button>`;
+        p.querySelector("button").addEventListener("click", () => {
+          p.remove();
+          showSection("s14");
+        });
+        document.body.appendChild(p);
+      }, 600);
+    } else {
+      tttNextRoundBtn.style.display = "inline-block";
+      tttNextRoundBtn.textContent = "Next Round ➡";
+      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+    }
+  } else if (result.winner === "draw") {
+    tttStatus.textContent = "It's a draw! 🤝";
+    tttNextRoundBtn.style.display = "inline-block";
+    tttNextRoundBtn.textContent = "Next Round ➡";
+    tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+  }
+}
+
+function tttBotMove() {
+  const empty = tttBoardState.map((v,i) => v === "" ? i : -1).filter(i => i !== -1);
+  if (empty.length === 0) return;
+
+  let move;
+
+  if (tttRound <= 2) {
+    // DUMB BOT — random, 70% chance to miss blocks
+    move = empty[Math.floor(Math.random() * empty.length)];
+    // 30% chance to block if Haley has 2
+    if (Math.random() < 0.3) {
+      for (let p of winPatterns) {
+        const [a,b,c] = p;
+        const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
+        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
+          move = [a,b,c][vals.indexOf("")];
+          break;
+        }
+      }
+    }
+  } else {
+    // SMART BOT — try to win, block, center, random
+    // 1. Try to win
+    for (let p of winPatterns) {
+      const [a,b,c] = p;
+      const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
+      if (vals.filter(v => v === "O").length === 2 && vals.includes("")) {
+        move = [a,b,c][vals.indexOf("")];
+        break;
+      }
+    }
+    // 2. Block Haley
+    if (move === undefined) {
+      for (let p of winPatterns) {
+        const [a,b,c] = p;
+        const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
+        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
+          move = [a,b,c][vals.indexOf("")];
+          break;
+        }
+      }
+    }
+    // 3. Center
+    if (move === undefined && tttBoardState[4] === "") move = 4;
+    // 4. Random
+    if (move === undefined) move = empty[Math.floor(Math.random() * empty.length)];
+  }
+
+  if (move !== undefined) {
+    tttBoardState[move] = "O";
+    tttCells[move].textContent = "O";
+    tttCells[move].classList.add("o");
+
+    const result = tttCheckWinner();
+    if (result) {
+      tttEndRound(result);
+    } else {
+      tttPlayerTurn = true;
+      tttStatus.textContent = "Your turn! 😊";
+    }
+  }
+}
+
+tttCells.forEach(cell => {
+  cell.addEventListener("click", () => {
+    if (tttGameOver || !tttPlayerTurn) return;
+    const i = parseInt(cell.dataset.i);
+    if (tttBoardState[i] !== "") return;
+
+    tttBoardState[i] = "X";
+    cell.textContent = "X";
+    cell.classList.add("x");
+
+    const result = tttCheckWinner();
+    if (result) {
+      tttEndRound(result);
+      return;
+    }
+
+    tttPlayerTurn = false;
+    tttStatus.textContent = "My turn... 🤔";
+
+    setTimeout(() => tttBotMove(), 600);
+  });
+});
+
+// Start Round 1
+tttReset(1);
 
 <!-- 14. INSTAGRAM REEL -->
 <div class="section hidden" id="s14">
