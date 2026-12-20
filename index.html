@@ -132,7 +132,7 @@
     font-size:0.8rem; cursor:pointer;
     box-shadow:0 3px 0 rgba(255,107,157,0.4);
   }
-.scratch-wrap {
+ .scratch-wrap {
   position:relative; width:100%; max-width:320px; height:160px;
   margin:12px auto; border-radius:20px; overflow:hidden;
   border:3px solid #ffb6c1; background:#fff;
@@ -225,7 +225,7 @@
   60%{transform:translate(-8px,3px) rotate(-3deg)}
   80%{transform:translate(8px,-3px) rotate(3deg)}
 }
-  .certificate {
+   .certificate {
     background:linear-gradient(135deg,#fff8e1,#ffe0b2,#ffd6e0);
     color:#5a4a6a; border:5px double #ffb6c1; border-radius:20px;
     padding:22px 16px; margin:12px auto; max-width:350px;
@@ -420,7 +420,7 @@
 <!-- 13. ROTATE DRAMA -->
 <div class="section hidden" id="s13">
   <h2>🔄 Rotate Drama</h2>
-  <p id="rotateInstruction">Hold your phone straight... get ready!</p>
+  <p id="rotateInstruction">Rotate your phone for a surprise! 🔄</p>
   <div class="rotate-stage" id="rotateStage">📱</div>
   <button class="btn blue" id="rotateStartBtn">Start Challenge 🔄</button>
   <div class="rotate-status" id="rotateStatus"></div>
@@ -510,7 +510,7 @@
 const HER_NAME = "Haley";
 const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
-/* SNOW */
+ /* SNOW */
 for (let i = 0; i < 40; i++) {
   const s = document.createElement("div");
   s.className = "snow";
@@ -705,7 +705,7 @@ compBtn.addEventListener("click", () => {
     setTimeout(() => showSection("s6"), 1800);
   }
 });
-/* 6. DO NOT PRESS */
+ /* 6. DO NOT PRESS */
 const dangerBtn = document.getElementById("dangerBtn");
 const popupLayer = document.getElementById("popupLayer");
 const popupMessages = [
@@ -953,7 +953,7 @@ document.getElementById("certName").textContent = HER_NAME;
 document.getElementById("certNextBtn").addEventListener("click", () => {
   showSection("s13");
 });
-/* 13. ROTATE DRAMA */
+ /* 13. ROTATE DRAMA — 4x 90° + 360° */
 const rotateStage = document.getElementById("rotateStage");
 const rotateInstruction = document.getElementById("rotateInstruction");
 const rotateStatus = document.getElementById("rotateStatus");
@@ -962,15 +962,15 @@ const rotateStartBtn = document.getElementById("rotateStartBtn");
 let rotateActive = false;
 let rotateStep = 0;
 let rotateLastAlpha = null;
-let rotateLastDir = null;
+let rotateLastOrientation = null;
 let rotate360Accum = 0;
 
 const rotateSteps = [
-  { text: "Rotate 90° (landscape) → Go!", need: "landscape" },
-  { text: "Back 90° (portrait) → Again!", need: "portrait" },
-  { text: "Rotate 90° again (landscape) → Go!", need: "landscape" },
-  { text: "Back 90° (portrait) → Now spin 360°!", need: "portrait" },
-  { text: "Now spin 360° and come back to the same spot!", need: "360" }
+  { text: "🔄 Rotate your phone for a surprise! (90° → Landscape)", need: "landscape" },
+  { text: "🔄 Rotate your phone for a surprise! (Back to Portrait)", need: "portrait" },
+  { text: "🔄 Rotate your phone for a surprise! (90° → Landscape)", need: "landscape" },
+  { text: "🔄 Rotate your phone for a surprise! (Back to Portrait)", need: "portrait" },
+  { text: "🎡 Now spin 360° for the final surprise!", need: "360" }
 ];
 
 function vibrate(ms) {
@@ -978,13 +978,52 @@ function vibrate(ms) {
 }
 
 function getOrientation() {
-  return (Math.abs(window.orientation) === 90) ? "landscape" : "portrait";
+  if (screen.orientation && typeof screen.orientation.angle === "number") {
+    const a = screen.orientation.angle;
+    return (a === 90 || a === 270) ? "landscape" : "portrait";
+  }
+  if (typeof window.orientation === "number") {
+    return (Math.abs(window.orientation) === 90) ? "landscape" : "portrait";
+  }
+  return "portrait";
 }
 
-rotateStartBtn.addEventListener("click", () => {
+async function requestOrientationPermission() {
+  if (typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function") {
+    try {
+      const perm = await DeviceOrientationEvent.requestPermission();
+      return perm === "granted";
+    } catch (e) {
+      return false;
+    }
+  }
+  return true;
+}
+
+rotateStartBtn.addEventListener("click", async () => {
+  rotateStatus.textContent = "Checking permissions...";
+  const ok = await requestOrientationPermission();
+  if (!ok) {
+    rotateStatus.textContent = "Permission denied 😅 Rotate manually and tap!";
+    rotateStartBtn.textContent = "I rotated! ✅";
+    rotateStartBtn.onclick = () => {
+      rotateStep++;
+      if (rotateStep >= rotateSteps.length) {
+        rotateStatus.textContent = "🎉 Challenge complete!";
+        setTimeout(() => showSection("s14"), 1500);
+      } else {
+        rotateInstruction.textContent = rotateSteps[rotateStep].text;
+      }
+    };
+    rotateInstruction.textContent = rotateSteps[0].text;
+    return;
+  }
+
   rotateActive = true;
   rotateStep = 0;
   rotate360Accum = 0;
+  rotateLastOrientation = getOrientation();
   rotateStartBtn.classList.add("hidden");
   rotateStatus.textContent = "Get ready...";
   rotateInstruction.textContent = rotateSteps[0].text;
@@ -992,12 +1031,40 @@ rotateStartBtn.addEventListener("click", () => {
   rotateStage.style.transform = "rotate(0deg)";
   vibrate(100);
   setTimeout(() => {
-    rotateInstruction.textContent = rotateSteps[0].text;
     rotateStatus.textContent = "Move your phone!";
   }, 800);
 });
 
-window.addEventListener("deviceorientation", (e) => {
+window.addEventListener("orientationchange", checkRotation);
+window.addEventListener("resize", checkRotation);
+window.addEventListener("deviceorientation", handleDeviceOrientation);
+
+function checkRotation() {
+  if (!rotateActive) return;
+  const current = getOrientation();
+  if (current === rotateLastOrientation) return;
+  rotateLastOrientation = current;
+
+  const target = rotateSteps[rotateStep]?.need;
+  if (target === current) {
+    vibrate(150);
+    rotateStep++;
+    if (rotateStep >= rotateSteps.length) {
+      rotateActive = false;
+      rotateStatus.textContent = "🎉 Challenge complete!";
+      setTimeout(() => showSection("s14"), 1500);
+      return;
+    }
+    rotateInstruction.textContent = rotateSteps[rotateStep].text;
+    rotateStage.style.transform = `rotate(${current === "landscape" ? 90 : 0}deg)`;
+    rotateLastAlpha = null;
+    rotate360Accum = 0;
+  } else if (target && target !== "360") {
+    rotateStatus.textContent = `Wrong way! Need: ${target === "landscape" ? "LANDSCAPE (90°)" : "PORTRAIT"}`;
+  }
+}
+
+function handleDeviceOrientation(e) {
   if (!rotateActive) return;
   const beta = e.beta;
   const alpha = e.alpha;
@@ -1021,25 +1088,26 @@ window.addEventListener("deviceorientation", (e) => {
     return;
   }
 
-  const currentOrientation = getOrientation();
-  const target = rotateSteps[rotateStep]?.need;
-
-  if (target === currentOrientation && rotateLastDir !== currentOrientation) {
-    rotateLastDir = currentOrientation;
-    vibrate(150);
-    rotateStep++;
-    if (rotateStep >= rotateSteps.length) {
-      rotateActive = false;
-      rotateStatus.textContent = "🎉 Challenge complete!";
-      setTimeout(() => showSection("s14"), 1500);
-      return;
+  const betaOrientation = (Math.abs(beta) > 45 && Math.abs(beta) < 135) ? "landscape" : "portrait";
+  const current = getOrientation();
+  if (current === rotateLastOrientation && betaOrientation !== rotateLastOrientation) {
+    rotateLastOrientation = betaOrientation;
+    const target = rotateSteps[rotateStep]?.need;
+    if (target === betaOrientation) {
+      vibrate(150);
+      rotateStep++;
+      if (rotateStep >= rotateSteps.length) {
+        rotateActive = false;
+        rotateStatus.textContent = "🎉 Challenge complete!";
+        setTimeout(() => showSection("s14"), 1500);
+        return;
+      }
+      rotateInstruction.textContent = rotateSteps[rotateStep].text;
+      rotateLastAlpha = null;
+      rotate360Accum = 0;
     }
-    rotateInstruction.textContent = rotateSteps[rotateStep].text;
-    rotateStage.style.transform = `rotate(${currentOrientation === "landscape" ? 90 : 0}deg)`;
-    rotateLastAlpha = null;
-    rotate360Accum = 0;
   }
-});
+}
 
 /* 14. INSTAGRAM REEL */
 document.getElementById("reelNextBtn").addEventListener("click", () => {
