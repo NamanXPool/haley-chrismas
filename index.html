@@ -251,14 +251,23 @@
   .certificate .cert-small {
     font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
   }
-  .rotate-stage {
-    font-size:4rem; margin:14px 0; transition:transform .4s;
-    display:inline-block;
+  .ttt-board {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+    max-width:280px; margin:14px auto;
   }
-  .rotate-status {
-    min-height:48px; font-weight:bold; color:#ff6b9d;
-    margin-top:10px; font-size:1rem;
+  .ttt-cell {
+    aspect-ratio:1; background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+    border:3px solid #ffb6c1; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.2rem; font-weight:bold; cursor:pointer;
+    transition:transform .15s, background .2s; color:#ff6b9d;
+    box-shadow:0 4px 10px rgba(255,107,157,0.15);
   }
+  .ttt-cell:active { transform:scale(0.93); }
+  .ttt-cell.x { color:#ff6b9d; }
+  .ttt-cell.o { color:#6bb8ff; }
+  .ttt-cell.win { background:linear-gradient(135deg,#b8e994,#7ed6a5); border-color:#7ed6a5; }
+  .ttt-cell.disabled { pointer-events:none; opacity:0.9; }
   .reel-embed { margin:12px auto; max-width:340px; border-radius:16px; overflow:hidden; }
   .reel-embed .instagram-media {
     margin:0 auto !important; min-width:100% !important;
@@ -348,7 +357,7 @@
   <button class="btn blue" id="compBtn">Click to see your best quality ✨</button>
   <p id="compText" style="margin-top:12px;font-weight:bold;color:#ff6b9d;min-height:44px;"></p>
 </div>
-<!-- 6. DO NOT PRESS -->
+ <!-- 6. DO NOT PRESS -->
 <div class="section hidden" id="s6">
   <h2>🚨 Do NOT Press</h2>
   <button class="btn" id="dangerBtn" style="background:linear-gradient(135deg,#ff8a8a,#ff4d4d);font-size:1.1rem;box-shadow:0 5px 0 rgba(255,77,77,0.5);">DO NOT PRESS ⛔</button>
@@ -417,189 +426,28 @@
   </div>
   <button class="btn yellow" id="certNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
- 
-/* 13. TIC TAC TOE — AUTO BOT, 3 ROUNDS */
-const tttCells = document.querySelectorAll(".ttt-cell");
-const tttRoundText = document.getElementById("tttRoundText");
-const tttStatus = document.getElementById("tttStatus");
-const tttNextRoundBtn = document.getElementById("tttNextRoundBtn");
+ <!-- 13. TIC TAC TOE -->
+<div class="section hidden" id="s13">
+  <h2>🎮 Tic Tac Toe</h2>
+  <p id="tttRoundText">Round 1 of 3</p>
+  <p id="tttStatus" style="font-weight:bold;color:#ff6b9d;min-height:28px;"></p>
+  <div class="ttt-board" id="tttBoard">
+    <div class="ttt-cell" data-i="0"></div>
+    <div class="ttt-cell" data-i="1"></div>
+    <div class="ttt-cell" data-i="2"></div>
+    <div class="ttt-cell" data-i="3"></div>
+    <div class="ttt-cell" data-i="4"></div>
+    <div class="ttt-cell" data-i="5"></div>
+    <div class="ttt-cell" data-i="6"></div>
+    <div class="ttt-cell" data-i="7"></div>
+    <div class="ttt-cell" data-i="8"></div>
+  </div>
+  <button class="btn yellow" id="tttNextRoundBtn" style="display:none;margin-top:14px;">Next Round ➡</button>
+</div>
 
-let tttRound = 1;
-let tttBoardState = ["","","","","","","","",""];
-let tttPlayerTurn = true;
-let tttGameOver = false;
-
-const winPatterns = [
-  [0,1,2],[3,4,5],[6,7,8],
-  [0,3,6],[1,4,7],[2,5,8],
-  [0,4,8],[2,4,6]
-];
-
-function tttReset(round) {
-  tttBoardState = ["","","","","","","","",""];
-  tttPlayerTurn = true;
-  tttGameOver = false;
-  tttRound = round;
-  tttRoundText.textContent = `Round ${round} of 3`;
-  tttStatus.textContent = round === 1 ? "Your turn! Tap a box 😊" :
-                          round === 2 ? "Your turn again! 😏" :
-                          "Final round — good luck! 😈";
-  tttNextRoundBtn.style.display = "none";
-  tttCells.forEach(c => {
-    c.textContent = "";
-    c.classList.remove("x","o","win","disabled");
-  });
-}
-
-function tttCheckWinner() {
-  for (let p of winPatterns) {
-    const [a,b,c] = p;
-    if (tttBoardState[a] && tttBoardState[a] === tttBoardState[b] && tttBoardState[a] === tttBoardState[c]) {
-      return { winner: tttBoardState[a], pattern: p };
-    }
-  }
-  if (tttBoardState.every(v => v !== "")) return { winner: "draw", pattern: null };
-  return null;
-}
-
-function tttEndRound(result) {
-  tttGameOver = true;
-  tttCells.forEach(c => c.classList.add("disabled"));
-  if (result.pattern) result.pattern.forEach(i => tttCells[i].classList.add("win"));
-
-  if (result.winner === "X") {
-    tttStatus.textContent = `🎉 You won Round ${tttRound}!`;
-    if (tttRound < 3) {
-      tttNextRoundBtn.style.display = "inline-block";
-      tttNextRoundBtn.textContent = "Next Round ➡";
-      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
-    } else {
-      tttStatus.textContent = "🎉 You won!";
-      setTimeout(() => showSection("s14"), 1800);
-    }
-  } else if (result.winner === "O") {
-    tttStatus.textContent = `😈 I won Round ${tttRound}!`;
-    if (tttRound === 3) {
-      setTimeout(() => {
-        const p = document.createElement("div");
-        p.className = "mini-popup";
-        p.style.left = "50%";
-        p.style.top = "50%";
-        p.style.transform = "translate(-50%,-50%)";
-        p.style.maxWidth = "260px";
-        p.style.zIndex = "900";
-        p.innerHTML = `Just forgot about it... let's move on to next 😏<br><button>Okay ➡</button>`;
-        p.querySelector("button").addEventListener("click", () => {
-          p.remove();
-          showSection("s14");
-        });
-        document.body.appendChild(p);
-      }, 600);
-    } else {
-      tttNextRoundBtn.style.display = "inline-block";
-      tttNextRoundBtn.textContent = "Next Round ➡";
-      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
-    }
-  } else if (result.winner === "draw") {
-    tttStatus.textContent = "It's a draw! 🤝";
-    tttNextRoundBtn.style.display = "inline-block";
-    tttNextRoundBtn.textContent = "Next Round ➡";
-    tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
-  }
-}
-
-function tttBotMove() {
-  const empty = tttBoardState.map((v,i) => v === "" ? i : -1).filter(i => i !== -1);
-  if (empty.length === 0) return;
-
-  let move;
-
-  if (tttRound <= 2) {
-    // DUMB BOT — random, 70% chance to miss blocks
-    move = empty[Math.floor(Math.random() * empty.length)];
-    // 30% chance to block if Haley has 2
-    if (Math.random() < 0.3) {
-      for (let p of winPatterns) {
-        const [a,b,c] = p;
-        const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
-        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
-          move = [a,b,c][vals.indexOf("")];
-          break;
-        }
-      }
-    }
-  } else {
-    // SMART BOT — try to win, block, center, random
-    // 1. Try to win
-    for (let p of winPatterns) {
-      const [a,b,c] = p;
-      const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
-      if (vals.filter(v => v === "O").length === 2 && vals.includes("")) {
-        move = [a,b,c][vals.indexOf("")];
-        break;
-      }
-    }
-    // 2. Block Haley
-    if (move === undefined) {
-      for (let p of winPatterns) {
-        const [a,b,c] = p;
-        const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
-        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
-          move = [a,b,c][vals.indexOf("")];
-          break;
-        }
-      }
-    }
-    // 3. Center
-    if (move === undefined && tttBoardState[4] === "") move = 4;
-    // 4. Random
-    if (move === undefined) move = empty[Math.floor(Math.random() * empty.length)];
-  }
-
-  if (move !== undefined) {
-    tttBoardState[move] = "O";
-    tttCells[move].textContent = "O";
-    tttCells[move].classList.add("o");
-
-    const result = tttCheckWinner();
-    if (result) {
-      tttEndRound(result);
-    } else {
-      tttPlayerTurn = true;
-      tttStatus.textContent = "Your turn! 😊";
-    }
-  }
-}
-
-tttCells.forEach(cell => {
-  cell.addEventListener("click", () => {
-    if (tttGameOver || !tttPlayerTurn) return;
-    const i = parseInt(cell.dataset.i);
-    if (tttBoardState[i] !== "") return;
-
-    tttBoardState[i] = "X";
-    cell.textContent = "X";
-    cell.classList.add("x");
-
-    const result = tttCheckWinner();
-    if (result) {
-      tttEndRound(result);
-      return;
-    }
-
-    tttPlayerTurn = false;
-    tttStatus.textContent = "My turn... 🤔";
-
-    setTimeout(() => tttBotMove(), 600);
-  });
-});
-
-// Start Round 1
-tttReset(1);
-
-<!-- 14. INSTAGRAM REEL -->
+<!-- 14. INSTAGRAM REEL 1 -->
 <div class="section hidden" id="s14">
-  <h2>📸 Instagram Reel</h2>
+  <h2>📸 Instagram Reel 1</h2>
   <p>Watch this... it's about you 😏</p>
   <div class="reel-embed">
     <blockquote class="instagram-media"
@@ -614,8 +462,25 @@ tttReset(1);
   <button class="btn yellow" id="reelNextBtn">Next ➡</button>
 </div>
 
-<!-- 15. SONG COMPARISON -->
+<!-- 15. INSTAGRAM REEL 2 -->
 <div class="section hidden" id="s15">
+  <h2>📸 Instagram Reel 2</h2>
+  <p>One more... you'll like this 😜</p>
+  <div class="reel-embed">
+    <blockquote class="instagram-media"
+      data-instgrm-captioned
+      data-instgrm-permalink="https://www.instagram.com/reel/DhIr7j7AgQF/"
+      data-instgrm-version="14">
+    </blockquote>
+  </div>
+  <p style="margin-top:10px;font-weight:bold;color:#ff6b9d;">
+    "Okay this one is even better 😏"
+  </p>
+  <button class="btn yellow" id="reel2NextBtn">Next ➡</button>
+</div>
+
+<!-- 16. SONG COMPARISON -->
+<div class="section hidden" id="s16">
   <h2>🎵 Song Comparison</h2>
   <p>These songs remind me of you 🎧</p>
   <div class="song-card">
@@ -640,8 +505,8 @@ tttReset(1);
   <button class="btn green" id="songNextBtn">Next ➡</button>
 </div>
 
-<!-- 16. CUTE-PARESHAN -->
-<div class="section hidden" id="s16">
+<!-- 17. CUTE-PARESHAN -->
+<div class="section hidden" id="s17">
   <h2>😈 Cute-Pareshan Zone</h2>
   <p>Tap the button below. I dare you. 😏</p>
   <button class="btn" id="tapCounterBtn">Tap Me! 😜</button>
@@ -653,8 +518,8 @@ tttReset(1);
   <button class="btn yellow" id="cuteNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
 
-<!-- 17. FRIENDSHIP TIMER (LAST) -->
-<div class="section hidden" id="s17">
+<!-- 18. FRIENDSHIP TIMER (LAST) -->
+<div class="section hidden" id="s18">
   <h2>⏱️ Friendship Timer</h2>
   <p>We've been friends for:</p>
   <div class="timer-grid">
@@ -667,8 +532,8 @@ tttReset(1);
   <button class="btn green" id="timerNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
 
-<!-- 18. WHATSAPP (VERY LAST) -->
-<div class="section hidden" id="s18">
+<!-- 19. WHATSAPP (VERY LAST) -->
+<div class="section hidden" id="s19">
   <h2>💬 Send Me Your Reaction</h2>
   <p>Reply on WhatsApp to let me know what you think 😜</p>
   <div class="wa-box">
@@ -1124,173 +989,184 @@ document.getElementById("certName").textContent = HER_NAME;
 document.getElementById("certNextBtn").addEventListener("click", () => {
   showSection("s13");
 });
- /* 13. ROTATE DRAMA — 4x 90° + 360° */
-const rotateStage = document.getElementById("rotateStage");
-const rotateInstruction = document.getElementById("rotateInstruction");
-const rotateStatus = document.getElementById("rotateStatus");
-const rotateStartBtn = document.getElementById("rotateStartBtn");
+ /* 13. TIC TAC TOE — AUTO BOT, 3 ROUNDS */
+const tttCells = document.querySelectorAll(".ttt-cell");
+const tttRoundText = document.getElementById("tttRoundText");
+const tttStatus = document.getElementById("tttStatus");
+const tttNextRoundBtn = document.getElementById("tttNextRoundBtn");
 
-let rotateActive = false;
-let rotateStep = 0;
-let rotateLastAlpha = null;
-let rotateLastOrientation = null;
-let rotate360Accum = 0;
+let tttRound = 1;
+let tttBoardState = ["","","","","","","","",""];
+let tttPlayerTurn = true;
+let tttGameOver = false;
 
-const rotateSteps = [
-  { text: "🔄 Rotate your phone for a surprise! (90° → Landscape)", need: "landscape" },
-  { text: "🔄 Rotate your phone for a surprise! (Back to Portrait)", need: "portrait" },
-  { text: "🔄 Rotate your phone for a surprise! (90° → Landscape)", need: "landscape" },
-  { text: "🔄 Rotate your phone for a surprise! (Back to Portrait)", need: "portrait" },
-  { text: "🎡 Now spin 360° for the final surprise!", need: "360" }
+const winPatterns = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
 ];
 
-function vibrate(ms) {
-  if (navigator.vibrate) navigator.vibrate(ms);
+function tttReset(round) {
+  tttBoardState = ["","","","","","","","",""];
+  tttPlayerTurn = true;
+  tttGameOver = false;
+  tttRound = round;
+  tttRoundText.textContent = `Round ${round} of 3`;
+  tttStatus.textContent = round === 1 ? "Your turn! Tap a box 😊" :
+                          round === 2 ? "Your turn again! 😏" :
+                          "Final round — good luck! 😈";
+  tttNextRoundBtn.style.display = "none";
+  tttCells.forEach(c => {
+    c.textContent = "";
+    c.classList.remove("x","o","win","disabled");
+  });
 }
 
-function getOrientation() {
-  if (screen.orientation && typeof screen.orientation.angle === "number") {
-    const a = screen.orientation.angle;
-    return (a === 90 || a === 270) ? "landscape" : "portrait";
-  }
-  if (typeof window.orientation === "number") {
-    return (Math.abs(window.orientation) === 90) ? "landscape" : "portrait";
-  }
-  return "portrait";
-}
-
-async function requestOrientationPermission() {
-  if (typeof DeviceOrientationEvent !== "undefined" &&
-      typeof DeviceOrientationEvent.requestPermission === "function") {
-    try {
-      const perm = await DeviceOrientationEvent.requestPermission();
-      return perm === "granted";
-    } catch (e) {
-      return false;
+function tttCheckWinner() {
+  for (let p of winPatterns) {
+    const [a,b,c] = p;
+    if (tttBoardState[a] && tttBoardState[a] === tttBoardState[b] && tttBoardState[a] === tttBoardState[c]) {
+      return { winner: tttBoardState[a], pattern: p };
     }
   }
-  return true;
+  if (tttBoardState.every(v => v !== "")) return { winner: "draw", pattern: null };
+  return null;
 }
 
-rotateStartBtn.addEventListener("click", async () => {
-  rotateStatus.textContent = "Checking permissions...";
-  const ok = await requestOrientationPermission();
-  if (!ok) {
-    rotateStatus.textContent = "Permission denied 😅 Rotate manually and tap!";
-    rotateStartBtn.textContent = "I rotated! ✅";
-    rotateStartBtn.onclick = () => {
-      rotateStep++;
-      if (rotateStep >= rotateSteps.length) {
-        rotateStatus.textContent = "🎉 Challenge complete!";
-        setTimeout(() => showSection("s14"), 1500);
-      } else {
-        rotateInstruction.textContent = rotateSteps[rotateStep].text;
+function tttEndRound(result) {
+  tttGameOver = true;
+  tttCells.forEach(c => c.classList.add("disabled"));
+  if (result.pattern) result.pattern.forEach(i => tttCells[i].classList.add("win"));
+
+  if (result.winner === "X") {
+    tttStatus.textContent = `🎉 You won Round ${tttRound}!`;
+    if (tttRound < 3) {
+      tttNextRoundBtn.style.display = "inline-block";
+      tttNextRoundBtn.textContent = "Next Round ➡";
+      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+    } else {
+      tttStatus.textContent = "🎉 You won!";
+      setTimeout(() => showSection("s14"), 1800);
+    }
+  } else if (result.winner === "O") {
+    tttStatus.textContent = `😈 I won Round ${tttRound}!`;
+    if (tttRound === 3) {
+      setTimeout(() => {
+        const p = document.createElement("div");
+        p.className = "mini-popup";
+        p.style.left = "50%";
+        p.style.top = "50%";
+        p.style.transform = "translate(-50%,-50%)";
+        p.style.maxWidth = "260px";
+        p.style.zIndex = "900";
+        p.innerHTML = `Just forgot about it... let's move on to next 😏<br><button>Okay ➡</button>`;
+        p.querySelector("button").addEventListener("click", () => {
+          p.remove();
+          showSection("s14");
+        });
+        document.body.appendChild(p);
+      }, 600);
+    } else {
+      tttNextRoundBtn.style.display = "inline-block";
+      tttNextRoundBtn.textContent = "Next Round ➡";
+      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+    }
+  } else if (result.winner === "draw") {
+    tttStatus.textContent = "It's a draw! 🤝";
+    tttNextRoundBtn.style.display = "inline-block";
+    tttNextRoundBtn.textContent = "Next Round ➡";
+    tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+  }
+}
+
+function tttBotMove() {
+  const empty = tttBoardState.map((v,i) => v === "" ? i : -1).filter(i => i !== -1);
+  if (empty.length === 0) return;
+  let move;
+
+  if (tttRound <= 2) {
+    move = empty[Math.floor(Math.random() * empty.length)];
+    if (Math.random() < 0.3) {
+      for (let p of winPatterns) {
+        const [a,b,c] = p;
+        const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
+        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
+          move = [a,b,c][vals.indexOf("")];
+          break;
+        }
       }
-    };
-    rotateInstruction.textContent = rotateSteps[0].text;
-    return;
+    }
+  } else {
+    for (let p of winPatterns) {
+      const [a,b,c] = p;
+      const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
+      if (vals.filter(v => v === "O").length === 2 && vals.includes("")) {
+        move = [a,b,c][vals.indexOf("")];
+        break;
+      }
+    }
+    if (move === undefined) {
+      for (let p of winPatterns) {
+        const [a,b,c] = p;
+        const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
+        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
+          move = [a,b,c][vals.indexOf("")];
+          break;
+        }
+      }
+    }
+    if (move === undefined && tttBoardState[4] === "") move = 4;
+    if (move === undefined) move = empty[Math.floor(Math.random() * empty.length)];
   }
 
-  rotateActive = true;
-  rotateStep = 0;
-  rotate360Accum = 0;
-  rotateLastOrientation = getOrientation();
-  rotateStartBtn.classList.add("hidden");
-  rotateStatus.textContent = "Get ready...";
-  rotateInstruction.textContent = rotateSteps[0].text;
-  rotateStage.textContent = "📱";
-  rotateStage.style.transform = "rotate(0deg)";
-  vibrate(100);
-  setTimeout(() => {
-    rotateStatus.textContent = "Move your phone!";
-  }, 800);
+  if (move !== undefined) {
+    tttBoardState[move] = "O";
+    tttCells[move].textContent = "O";
+    tttCells[move].classList.add("o");
+    const result = tttCheckWinner();
+    if (result) {
+      tttEndRound(result);
+    } else {
+      tttPlayerTurn = true;
+      tttStatus.textContent = "Your turn! 😊";
+    }
+  }
+}
+
+tttCells.forEach(cell => {
+  cell.addEventListener("click", () => {
+    if (tttGameOver || !tttPlayerTurn) return;
+    const i = parseInt(cell.dataset.i);
+    if (tttBoardState[i] !== "") return;
+    tttBoardState[i] = "X";
+    cell.textContent = "X";
+    cell.classList.add("x");
+    const result = tttCheckWinner();
+    if (result) { tttEndRound(result); return; }
+    tttPlayerTurn = false;
+    tttStatus.textContent = "My turn... 🤔";
+    setTimeout(() => tttBotMove(), 600);
+  });
 });
 
-window.addEventListener("orientationchange", checkRotation);
-window.addEventListener("resize", checkRotation);
-window.addEventListener("deviceorientation", handleDeviceOrientation);
+tttReset(1);
 
-function checkRotation() {
-  if (!rotateActive) return;
-  const current = getOrientation();
-  if (current === rotateLastOrientation) return;
-  rotateLastOrientation = current;
-
-  const target = rotateSteps[rotateStep]?.need;
-  if (target === current) {
-    vibrate(150);
-    rotateStep++;
-    if (rotateStep >= rotateSteps.length) {
-      rotateActive = false;
-      rotateStatus.textContent = "🎉 Challenge complete!";
-      setTimeout(() => showSection("s14"), 1500);
-      return;
-    }
-    rotateInstruction.textContent = rotateSteps[rotateStep].text;
-    rotateStage.style.transform = `rotate(${current === "landscape" ? 90 : 0}deg)`;
-    rotateLastAlpha = null;
-    rotate360Accum = 0;
-  } else if (target && target !== "360") {
-    rotateStatus.textContent = `Wrong way! Need: ${target === "landscape" ? "LANDSCAPE (90°)" : "PORTRAIT"}`;
-  }
-}
-
-function handleDeviceOrientation(e) {
-  if (!rotateActive) return;
-  const beta = e.beta;
-  const alpha = e.alpha;
-  if (beta === null) return;
-
-  if (rotateSteps[rotateStep]?.need === "360") {
-    if (rotateLastAlpha !== null) {
-      let delta = alpha - rotateLastAlpha;
-      if (delta > 180) delta -= 360;
-      if (delta < -180) delta += 360;
-      rotate360Accum += Math.abs(delta);
-    }
-    rotateLastAlpha = alpha;
-    rotateStatus.textContent = `Spinning... ${Math.min(360, Math.round(rotate360Accum))}° / 360°`;
-    if (rotate360Accum >= 350) {
-      rotateActive = false;
-      rotateStatus.textContent = "🎉 Perfect! You did it!";
-      vibrate([100, 50, 100]);
-      setTimeout(() => showSection("s14"), 1500);
-    }
-    return;
-  }
-
-  const betaOrientation = (Math.abs(beta) > 45 && Math.abs(beta) < 135) ? "landscape" : "portrait";
-  const current = getOrientation();
-  if (current === rotateLastOrientation && betaOrientation !== rotateLastOrientation) {
-    rotateLastOrientation = betaOrientation;
-    const target = rotateSteps[rotateStep]?.need;
-    if (target === betaOrientation) {
-      vibrate(150);
-      rotateStep++;
-      if (rotateStep >= rotateSteps.length) {
-        rotateActive = false;
-        rotateStatus.textContent = "🎉 Challenge complete!";
-        setTimeout(() => showSection("s14"), 1500);
-        return;
-      }
-      rotateInstruction.textContent = rotateSteps[rotateStep].text;
-      rotateLastAlpha = null;
-      rotate360Accum = 0;
-    }
-  }
-}
-
-/* 14. INSTAGRAM REEL */
+/* 14. INSTAGRAM REEL 1 */
 document.getElementById("reelNextBtn").addEventListener("click", () => {
   showSection("s15");
 });
 
-/* 15. SONG COMPARISON */
-document.getElementById("songNextBtn").addEventListener("click", () => {
+/* 15. INSTAGRAM REEL 2 */
+document.getElementById("reel2NextBtn").addEventListener("click", () => {
   showSection("s16");
 });
 
-/* 16. CUTE-PARESHAN */
+/* 16. SONG COMPARISON */
+document.getElementById("songNextBtn").addEventListener("click", () => {
+  showSection("s17");
+});
+
+/* 17. CUTE-PARESHAN */
 let tapCount = 0;
 const tapMessages = [
   "Seriously? Again? 😏",
@@ -1306,7 +1182,7 @@ document.getElementById("tapCounterBtn").addEventListener("click", () => {
   const msg = tapMessages[Math.min(tapCount - 1, tapMessages.length - 1)];
   document.getElementById("tapCounterText").textContent =
     `Taps: ${tapCount} — ${msg}`;
-  vibrate(50);
+  if (navigator.vibrate) navigator.vibrate(50);
   if (tapCount >= 7) {
     document.getElementById("tapCounterText").textContent =
       `Taps: ${tapCount} — Okay, you win! 🏆`;
@@ -1321,7 +1197,7 @@ document.getElementById("fakeErrorBtn").addEventListener("click", () => {
   ];
   document.getElementById("fakeErrorText").textContent =
     errors[Math.floor(Math.random() * errors.length)];
-  vibrate(80);
+  if (navigator.vibrate) navigator.vibrate(80);
 });
 
 document.getElementById("confettiBtn").addEventListener("click", () => {
@@ -1335,20 +1211,20 @@ document.getElementById("confettiBtn").addEventListener("click", () => {
     document.body.appendChild(h);
     setTimeout(() => h.remove(), 1200);
   }
-  vibrate([50, 50, 50]);
+  if (navigator.vibrate) navigator.vibrate([50,50,50]);
 });
 
 document.getElementById("shakeBtn").addEventListener("click", () => {
   document.body.classList.add("screen-shake");
-  vibrate([100, 50, 100, 50, 100]);
+  if (navigator.vibrate) navigator.vibrate([100,50,100,50,100]);
   setTimeout(() => document.body.classList.remove("screen-shake"), 500);
 });
 
 document.getElementById("cuteNextBtn").addEventListener("click", () => {
-  showSection("s17");
+  showSection("s18");
 });
 
-/* 17. FRIENDSHIP TIMER */
+/* 18. FRIENDSHIP TIMER */
 const startDate = new Date(FRIENDSHIP_START);
 function updateTimer() {
   const now = new Date();
@@ -1365,10 +1241,10 @@ function updateTimer() {
 updateTimer();
 setInterval(updateTimer, 1000);
 document.getElementById("timerNextBtn").addEventListener("click", () => {
-  showSection("s18");
+  showSection("s19");
 });
 
-/* 18. WHATSAPP */
+/* 19. WHATSAPP */
 const waBtn = document.getElementById("waBtn");
 const waText = document.getElementById("waText");
 waBtn.addEventListener("click", () => {
@@ -1383,7 +1259,7 @@ igScript.async = true;
 igScript.src = "//www.instagram.com/embed.js";
 document.body.appendChild(igScript);
 window.addEventListener("load", () => {
-  if (window.instgrm) window.instgrm.Embeds.process();
+  if (window.instgrm) window.instgrm.Embedds ? window.instgrm.Embeds.process() : null;
 });
 </script>
 
