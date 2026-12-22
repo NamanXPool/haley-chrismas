@@ -132,7 +132,7 @@
     font-size:0.8rem; cursor:pointer;
     box-shadow:0 3px 0 rgba(255,107,157,0.4);
   }
- .scratch-wrap {
+.scratch-wrap {
   position:relative; width:100%; max-width:320px; height:160px;
   margin:12px auto; border-radius:20px; overflow:hidden;
   border:3px solid #ffb6c1; background:#fff;
@@ -225,7 +225,7 @@
   60%{transform:translate(-8px,3px) rotate(-3deg)}
   80%{transform:translate(8px,-3px) rotate(3deg)}
 }
-   .certificate {
+  .certificate {
     background:linear-gradient(135deg,#fff8e1,#ffe0b2,#ffd6e0);
     color:#5a4a6a; border:5px double #ffb6c1; border-radius:20px;
     padding:22px 16px; margin:12px auto; max-width:350px;
@@ -251,7 +251,6 @@
   .certificate .cert-small {
     font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
   }
-  /* Password Gate */
   #lockScreen {
     position:fixed; inset:0; z-index:9999;
     background:linear-gradient(180deg,#fde2e4,#e2f0cb,#c8e7ff,#ffe5ec);
@@ -285,8 +284,8 @@
     margin-top:14px; background:transparent; border:none;
     color:#ff6b9d; font-family:inherit; font-weight:bold;
     font-size:0.95rem; cursor:pointer; text-decoration:underline;
+    position:relative; z-index:10000;
   }
-  /* Delivery */
   .parcel-box {
     background:linear-gradient(135deg,#fff8e1,#ffe0b2);
     border:4px dashed #c9a227; border-radius:18px;
@@ -311,7 +310,6 @@
     cursor:pointer; transition:transform .2s; margin:10px auto; display:block;
   }
   .bracelet-photo:active { transform:scale(0.97); }
-  /* Tic Tac Toe */
   .ttt-board {
     display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
     max-width:280px; margin:14px auto;
@@ -329,7 +327,6 @@
   .ttt-cell.o { color:#6bb8ff; }
   .ttt-cell.win { background:linear-gradient(135deg,#b8e994,#7ed6a5); border-color:#7ed6a5; }
   .ttt-cell.disabled { pointer-events:none; opacity:0.9; }
-  /* What-uh break */
   .break-section {
     background:linear-gradient(180deg,#e0f4ff,#c8e7ff) !important;
     border-color:#a8d8ff !important;
@@ -348,20 +345,17 @@
     20% { opacity:0.8; }
     100% { transform:translateY(320px); opacity:0; }
   }
-  /* Reels */
   .reel-embed { margin:12px auto; max-width:340px; border-radius:16px; overflow:hidden; }
   .reel-embed .instagram-media {
     margin:0 auto !important; min-width:100% !important;
     max-width:100% !important; border-radius:16px !important;
   }
-  /* Songs */
   .song-card {
     background:linear-gradient(135deg,#fff0f5,#ffe4ec);
     border:2px solid #ffb6c1; border-radius:16px;
     padding:10px; margin:12px 0;
     box-shadow:0 4px 12px rgba(255,107,157,0.15);
   }
-  /* Nuisance */
   .screen-shake { animation:screenShake .4s; }
   @keyframes screenShake {
     0%,100%{transform:translate(0,0)} 20%{transform:translate(-8px,4px) rotate(-1deg)}
@@ -369,7 +363,6 @@
     60%{transform:translate(-6px,3px) rotate(-0.5deg)}
     80%{transform:translate(6px,-3px) rotate(0.5deg)}
   }
-  /* MCQ Exam */
   .mcq-question {
     font-size:1.08rem; font-weight:bold; color:#5a4a6a;
     min-height:50px; margin:10px 0; line-height:1.45;
@@ -393,7 +386,6 @@
     min-height:36px; font-weight:bold; color:#7ed6a5;
     margin-top:10px; font-size:1rem;
   }
-  /* WhatsApp */
   .wa-box { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
   .wa-box textarea {
     font-family:inherit; font-size:0.95rem; padding:12px;
@@ -476,7 +468,7 @@
   <button class="btn blue" id="compBtn">Click to see your best quality ✨</button>
   <p id="compText" style="margin-top:12px;font-weight:bold;color:#ff6b9d;min-height:44px;"></p>
 </div>
- <!-- 6. DO NOT PRESS -->
+<!-- 6. DO NOT PRESS -->
 <div class="section hidden" id="s6">
   <h2>🚨 Do NOT Press</h2>
   <button class="btn" id="dangerBtn" style="background:linear-gradient(135deg,#ff8a8a,#ff4d4d);font-size:1.1rem;box-shadow:0 5px 0 rgba(255,77,77,0.5);">DO NOT PRESS ⛔</button>
@@ -545,7 +537,7 @@
   </div>
   <button class="btn yellow" id="certNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
- <!-- 13. SPECIAL DELIVERY (BRACELET) -->
+<!-- 13. SPECIAL DELIVERY -->
 <div class="section hidden" id="s13">
   <h2>📦 Special Delivery</h2>
   <div class="parcel-box" id="parcelBox">
@@ -684,7 +676,7 @@
   </div>
 </div>
 
-<!-- 21. FRIENDSHIP TIMER (LAST) -->
+<!-- 21. FRIENDSHIP TIMER -->
 <div class="section hidden" id="s21">
   <h2>⏱️ Friendship Timer</h2>
   <p>We've been friends for:</p>
@@ -698,7 +690,7 @@
   <button class="btn green" id="timerNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
 
-<!-- 22. WHATSAPP (VERY LAST) -->
+<!-- 22. WHATSAPP -->
 <div class="section hidden" id="s22">
   <h2>💬 Send Me Your Reaction</h2>
   <p>Reply on WhatsApp to let me know what you think 😜</p>
@@ -712,8 +704,8 @@
 const HER_NAME = "Haley";
 const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
-const SECRET_PASS = "wisesensai"; // Wise Sensai — no spaces, lowercase
- /* 0. PASSWORD GATE */
+const SECRET_PASS = "wisesensai";
+/* 0. PASSWORD GATE */
 const lockScreen = document.getElementById("lockScreen");
 const lockInput = document.getElementById("lockInput");
 const lockBtn = document.getElementById("lockBtn");
@@ -728,7 +720,6 @@ function tryUnlock() {
     setTimeout(() => {
       lockScreen.style.display = "none";
       showSection("s1");
-      // confetti
       for (let i = 0; i < 30; i++) {
         const h = document.createElement("div");
         h.className = "heart-trail";
@@ -746,19 +737,19 @@ function tryUnlock() {
     setTimeout(() => lockScreen.classList.remove("shake"), 400);
   }
 }
+
 lockBtn.addEventListener("click", tryUnlock);
-lockInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
-forgotBtn.addEventListener("click", () => {
-  const p = document.createElement("div");
-  p.className = "mini-popup";
-  p.style.left = "50%";
-  p.style.top = "50%";
-  p.style.transform = "translate(-50%,-50%)";
-  p.style.maxWidth = "260px";
-  p.style.zIndex = "10000";
-  p.innerHTML = `Arey Haley... jo naam tumne mujhe sabse pehle diya tha, wahi hai! 😂<br><button>Okay 😅</button>`;
-  p.querySelector("button").addEventListener("click", () => p.remove());
-  document.body.appendChild(p);
+lockInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") tryUnlock();
+});
+
+forgotBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  lockError.textContent = "Arey Haley... jo naam tumne mujhe sabse pehle diya tha, wahi hai! 😂";
+  lockError.style.color = "#ff6b9d";
+  lockError.style.fontSize = "0.95rem";
+  if (navigator.vibrate) navigator.vibrate(80);
 });
 
 /* SNOW */
@@ -956,7 +947,7 @@ compBtn.addEventListener("click", () => {
     setTimeout(() => showSection("s6"), 1800);
   }
 });
- /* 6. DO NOT PRESS */
+/* 6. DO NOT PRESS */
 const dangerBtn = document.getElementById("dangerBtn");
 const popupLayer = document.getElementById("popupLayer");
 const popupMessages = [
@@ -1204,55 +1195,7 @@ document.getElementById("certName").textContent = HER_NAME;
 document.getElementById("certNextBtn").addEventListener("click", () => {
   showSection("s13");
 });
- /* 13. SPECIAL DELIVERY (BRACELET) */
-const parcelBox = document.getElementById("parcelBox");
-const openParcelBtn = document.getElementById("openParcelBtn");
-const parcelContent = document.getElementById("parcelContent");
-const braceletPhoto = document.getElementById("braceletPhoto");
-const acceptDeliveryBtn = document.getElementById("acceptDeliveryBtn");
-const cancelDeliveryBtn = document.getElementById("cancelDeliveryBtn");
-const deliveryMsg = document.getElementById("deliveryMsg");
-const deliveryNextBtn = document.getElementById("deliveryNextBtn");
-
-openParcelBtn.addEventListener("click", () => {
-  openParcelBtn.textContent = "Opening... 📦";
-  setTimeout(() => {
-    parcelBox.classList.add("hidden");
-    parcelContent.classList.remove("hidden");
-    parcelContent.classList.add("fade-in");
-  }, 800);
-});
-
-braceletPhoto.addEventListener("click", () => {
-  if (braceletPhoto.requestFullscreen) braceletPhoto.requestFullscreen();
-});
-
-acceptDeliveryBtn.addEventListener("click", () => {
-  deliveryMsg.textContent = "Delivery accepted! Naman is keeping this forever 😏💝";
-  acceptDeliveryBtn.classList.add("hidden");
-  cancelDeliveryBtn.classList.add("hidden");
-  deliveryNextBtn.classList.remove("hidden");
-  for (let i = 0; i < 25; i++) {
-    const h = document.createElement("div");
-    h.className = "heart-trail";
-    h.textContent = ["🎉","🎊","✨","💝","💕","⭐"][Math.floor(Math.random()*6)];
-    h.style.left = Math.random()*window.innerWidth + "px";
-    h.style.top = Math.random()*window.innerHeight + "px";
-    h.style.position = "fixed";
-    document.body.appendChild(h);
-    setTimeout(() => h.remove(), 1200);
-  }
-});
-
-cancelDeliveryBtn.addEventListener("click", () => {
-  deliveryMsg.textContent = "Too late, already shipped! 😂";
-  if (navigator.vibrate) navigator.vibrate([50,50,50]);
-});
-
-deliveryNextBtn.addEventListener("click", () => {
-  showSection("s14");
-});
-/* 13. SPECIAL DELIVERY (BRACELET) */
+/* 13. SPECIAL DELIVERY */
 const parcelBox = document.getElementById("parcelBox");
 const openParcelBtn = document.getElementById("openParcelBtn");
 const parcelContent = document.getElementById("parcelContent");
