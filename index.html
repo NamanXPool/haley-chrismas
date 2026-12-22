@@ -251,8 +251,7 @@
   .certificate .cert-small {
     font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
   }
-
-  /* DEADPOOL + UNICORN GATE */
+  /* Password Gate */
   #lockScreen {
     position:fixed; inset:0; z-index:9999;
     background:linear-gradient(135deg,#fde2e4 0%,#ffe5ec 40%,#e0f4ff 100%);
@@ -314,7 +313,156 @@
     50%{transform:translateX(10px)} 75%{transform:translateX(-6px)}
   }
 
-  /* DELIVERY */
+  /* Hamburger Menu Button */
+  #menuBtn {
+    position:fixed; top:14px; right:14px; z-index:1200;
+    width:48px; height:48px;
+    background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
+    border:3px solid #fff; border-radius:14px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px;
+    cursor:pointer;
+    box-shadow:0 5px 0 rgba(255,107,157,0.4), 0 6px 16px rgba(0,0,0,0.15);
+    transition:transform .1s;
+    padding:0;
+  }
+  #menuBtn:active { transform:translateY(4px); box-shadow:0 1px 0 rgba(255,107,157,0.4); }
+  #menuBtn .bar {
+    width:24px; height:3px; background:#fff; border-radius:2px;
+  }
+  #menuBtn.pulse { animation:menuPulse 1.2s infinite; }
+  @keyframes menuPulse {
+    0%,100% { box-shadow:0 5px 0 rgba(255,107,157,0.4), 0 0 0 0 rgba(255,217,61,0.7); }
+    50% { box-shadow:0 5px 0 rgba(255,107,157,0.4), 0 0 0 14px rgba(255,217,61,0); }
+  }
+
+  /* Drawer */
+  #drawerBackdrop {
+    position:fixed; inset:0; z-index:1300;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    backdrop-filter:blur(3px);
+  }
+  #drawerBackdrop.show { display:block; }
+  #drawer {
+    position:fixed; top:0; right:0; bottom:0;
+    width:80%; max-width:320px;
+    background:linear-gradient(180deg,#fff,#fff5f8);
+    z-index:1400;
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    overflow-y:auto;
+    box-shadow:-8px 0 30px rgba(0,0,0,0.2);
+    border-left:4px solid #ffb6c1;
+    padding:18px 14px 30px;
+    text-align:left;
+  }
+  #drawer.show { transform:translateX(0); }
+  .drawer-header {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:2px dashed #ffb6c1;
+  }
+  .drawer-title {
+    font-size:1.05rem; color:#ff6b9d; font-weight:bold;
+  }
+  .drawer-close {
+    background:#ff4d6d; color:#fff; border:2px solid #fff;
+    border-radius:50%; width:30px; height:30px;
+    font-weight:bold; font-size:1rem; cursor:pointer;
+    box-shadow:0 3px 0 rgba(255,77,109,0.4);
+  }
+  .drawer-close:active { transform:translateY(2px); box-shadow:0 1px 0 rgba(255,77,109,0.4); }
+  .drawer-section-title {
+    font-size:0.75rem; color:#8a7a9a; font-weight:bold;
+    letter-spacing:1px; margin:12px 0 6px; text-transform:uppercase;
+  }
+  .drawer-item {
+    display:flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+    border:2px solid #ffb6c1;
+    border-radius:14px;
+    padding:10px 12px;
+    margin:6px 0;
+    cursor:pointer;
+    font-size:0.88rem;
+    font-weight:bold;
+    color:#5a4a6a;
+    transition:transform .1s, box-shadow .2s;
+    box-shadow:0 3px 0 rgba(255,107,157,0.25);
+  }
+  .drawer-item:active { transform:translateY(3px); box-shadow:0 0 0 rgba(255,107,157,0.25); }
+  .drawer-item .di-emoji { font-size:1.4rem; }
+  .drawer-item .di-name { flex:1; }
+  .drawer-item .di-arrow { color:#ff6b9d; }
+  .drawer-item.coming-soon {
+    background:linear-gradient(135deg,#f5f5f5,#e8e8e8);
+    border-color:#ccc;
+    color:#8a7a9a;
+    cursor:not-allowed;
+    box-shadow:none;
+  }
+
+  /* Tutorial Overlay */
+  #tutorialOverlay {
+    position:fixed; inset:0; z-index:1150;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    align-items:center; justify-content:center;
+    padding:20px;
+  }
+  #tutorialOverlay.show { display:flex; }
+  #tutorialOverlay .tutorial-box {
+    background:linear-gradient(135deg,#fff,#fff5f8);
+    border:4px solid #ffb6c1;
+    border-radius:22px;
+    padding:20px 18px;
+    max-width:320px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(255,107,157,0.4);
+    animation:popIn .4s;
+  }
+  .tutorial-title {
+    font-size:1.15rem; color:#ff6b9d; font-weight:bold;
+    margin-bottom:8px;
+  }
+  .tutorial-text {
+    font-size:0.92rem; color:#5a4a6a; line-height:1.5;
+    margin-bottom:14px;
+  }
+  .tutorial-arrow {
+    font-size:1.8rem; color:#ffd93d;
+    animation:arrowBounce 1s infinite;
+    margin-bottom:6px;
+    text-shadow:2px 2px 0 #ff6b9d;
+  }
+  @keyframes arrowBounce {
+    0%,100% { transform:translate(0,0); }
+    50% { transform:translate(6px,-6px); }
+  }
+  .tutorial-btns {
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .tutorial-btn {
+    font-family:inherit; font-weight:bold; font-size:0.9rem;
+    padding:11px 16px;
+    border:3px solid #fff;
+    border-radius:30px;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
+    box-shadow:0 4px 0 rgba(255,107,157,0.4);
+    transition:transform .1s;
+  }
+  .tutorial-btn:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(255,107,157,0.4); }
+  .tutorial-btn.yellow {
+    background:linear-gradient(135deg,#ffe29a,#ffc94d);
+    color:#5a4a6a;
+    box-shadow:0 4px 0 rgba(255,201,77,0.5);
+  }
+
+  /* Delivery */
   .parcel-box {
     background:linear-gradient(135deg,#fff8e1,#ffe0b2);
     border:4px dashed #c9a227; border-radius:18px;
@@ -339,8 +487,6 @@
     cursor:pointer; transition:transform .2s; margin:10px auto; display:block;
   }
   .bracelet-photo:active { transform:scale(0.97); }
-
-  /* TTT */
   .ttt-board {
     display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
     max-width:280px; margin:14px auto;
@@ -358,8 +504,6 @@
   .ttt-cell.o { color:#6bb8ff; }
   .ttt-cell.win { background:linear-gradient(135deg,#b8e994,#7ed6a5); border-color:#7ed6a5; }
   .ttt-cell.disabled { pointer-events:none; opacity:0.9; }
-
-  /* BREAK */
   .break-section {
     background:linear-gradient(180deg,#e0f4ff,#c8e7ff) !important;
     border-color:#a8d8ff !important;
@@ -378,23 +522,17 @@
     20% { opacity:0.8; }
     100% { transform:translateY(320px); opacity:0; }
   }
-
-  /* REELS */
   .reel-embed { margin:12px auto; max-width:340px; border-radius:16px; overflow:hidden; }
   .reel-embed .instagram-media {
     margin:0 auto !important; min-width:100% !important;
     max-width:100% !important; border-radius:16px !important;
   }
-
-  /* SONGS */
   .song-card {
     background:linear-gradient(135deg,#fff0f5,#ffe4ec);
     border:2px solid #ffb6c1; border-radius:16px;
     padding:10px; margin:12px 0;
     box-shadow:0 4px 12px rgba(255,107,157,0.15);
   }
-
-  /* NUISANCE */
   .screen-shake { animation:screenShake .4s; }
   @keyframes screenShake {
     0%,100%{transform:translate(0,0)} 20%{transform:translate(-8px,4px) rotate(-1deg)}
@@ -402,8 +540,6 @@
     60%{transform:translate(-6px,3px) rotate(-0.5deg)}
     80%{transform:translate(6px,-3px) rotate(0.5deg)}
   }
-
-  /* MCQ */
   .mcq-question {
     font-size:1.08rem; font-weight:bold; color:#5a4a6a;
     min-height:50px; margin:10px 0; line-height:1.45;
@@ -427,8 +563,6 @@
     min-height:36px; font-weight:bold; color:#7ed6a5;
     margin-top:10px; font-size:1rem;
   }
-
-  /* WHATSAPP */
   .wa-box { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
   .wa-box textarea {
     font-family:inherit; font-size:0.95rem; padding:12px;
@@ -456,8 +590,118 @@
 </style>
 </head>
 <body>
+<!-- HAMBURGER MENU BUTTON -->
+<button id="menuBtn" onclick="openDrawer()">
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</button>
 
-<!-- 0. DEADPOOL + UNICORN GATE -->
+<!-- DRAWER -->
+<div id="drawerBackdrop" onclick="closeDrawer()"></div>
+<div id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-title">🎄 Explore More</div>
+    <button class="drawer-close" onclick="closeDrawer()">✖</button>
+  </div>
+
+  <div class="drawer-section-title">Ready to Explore</div>
+  <div class="drawer-item" onclick="location.href='vending.html'">
+    <span class="di-emoji">🎰</span>
+    <span class="di-name">Vending Machine</span>
+    <span class="di-arrow">›</span>
+  </div>
+  <div class="drawer-item" onclick="location.href='naman.html'">
+    <span class="di-emoji">💻</span>
+    <span class="di-name">Naman.exe</span>
+    <span class="di-arrow">›</span>
+  </div>
+  <div class="drawer-item" onclick="location.href='darla.html'">
+    <span class="di-emoji">🐶</span>
+    <span class="di-name">Talk with Darla</span>
+    <span class="di-arrow">›</span>
+  </div>
+  <div class="drawer-item" onclick="location.href='chubzz.html'">
+    <span class="di-emoji">🐹</span>
+    <span class="di-name">Chubzz Simulator</span>
+    <span class="di-arrow">›</span>
+  </div>
+  <div class="drawer-item" onclick="location.href='secret-file.html'">
+    <span class="di-emoji">🕵️‍♀️</span>
+    <span class="di-name">Haley's Secret File</span>
+    <span class="di-arrow">›</span>
+  </div>
+
+  <div class="drawer-section-title">Coming Soon 🔒</div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🍪</span>
+    <span class="di-name">Cookie Factory</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">📺</span>
+    <span class="di-name">North Pole News</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🔐</span>
+    <span class="di-name">Escape Room</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🎧</span>
+    <span class="di-name">Customer Support</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">📸</span>
+    <span class="di-name">Memory Polaroids</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">❄️</span>
+    <span class="di-name">Snowball Fight</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🦄</span>
+    <span class="di-name">Unicorn Passport</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🥠</span>
+    <span class="di-name">Fortune Cookies</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🏚️</span>
+    <span class="di-name">Secret Basement</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+  <div class="drawer-item coming-soon">
+    <span class="di-emoji">🎵</span>
+    <span class="di-name">Christmas Music Box</span>
+    <span class="di-arrow">🔒</span>
+  </div>
+</div>
+
+<!-- TUTORIAL OVERLAY -->
+<div id="tutorialOverlay">
+  <div class="tutorial-box">
+    <div class="tutorial-arrow">↗️</div>
+    <div class="tutorial-title">Hey Haley! 👋</div>
+    <div class="tutorial-text">
+      You can explore more fun stuff from this menu button ☰ (top-right corner).<br><br>
+      Want to check it out first?
+    </div>
+    <div class="tutorial-btns">
+      <button class="tutorial-btn" onclick="tutorialExplore()">Okay, I'll explore 🎁</button>
+      <button class="tutorial-btn yellow" onclick="tutorialLater()">I'll but later 😊</button>
+    </div>
+  </div>
+</div>
+
+<!-- 0. PASSWORD GATE -->
 <div id="lockScreen">
   <div class="dp-big-icons">💀🦄</div>
   <h2>Well, well, well...</h2>
@@ -751,14 +995,44 @@ const HER_NAME = "Haley";
 const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
 const SECRET_PASS = "haley is the real son";
+/* ============================================
+   HAMBURGER MENU + DRAWER
+   ============================================ */
+function openDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("show");
+  document.getElementById("drawer").classList.add("show");
+}
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("show");
+  document.getElementById("drawer").classList.remove("show");
+}
 
-/* 0. DEADPOOL + UNICORN GATE */
+/* ============================================
+   TUTORIAL OVERLAY
+   ============================================ */
+function showTutorial() {
+  document.getElementById("tutorialOverlay").classList.add("show");
+  document.getElementById("menuBtn").classList.add("pulse");
+}
+function tutorialExplore() {
+  document.getElementById("tutorialOverlay").classList.remove("show");
+  document.getElementById("menuBtn").classList.remove("pulse");
+  openDrawer();
+}
+function tutorialLater() {
+  document.getElementById("tutorialOverlay").classList.remove("show");
+  document.getElementById("menuBtn").classList.remove("pulse");
+  showSection("s1");
+}
+
+/* ============================================
+   0. DEADPOOL + UNICORN GATE
+   ============================================ */
 const lockScreen = document.getElementById("lockScreen");
 const lockInput = document.getElementById("lockInput");
 const lockBtn = document.getElementById("lockBtn");
 const lockError = document.getElementById("lockError");
 
-/* Floating Deadpool + Unicorn + cute emojis bg */
 const dpEmojis = ["💀","🦄","❤️","🖤","✨","🌸","💕","⚔️","🦄","💀"];
 for (let i = 0; i < 18; i++) {
   const e = document.createElement("div");
@@ -787,7 +1061,7 @@ function tryUnlock() {
     lockScreen.style.opacity = "0";
     setTimeout(() => {
       lockScreen.style.display = "none";
-      showSection("s1");
+      showTutorial();
       for (let i = 0; i < 30; i++) {
         const h = document.createElement("div");
         h.className = "heart-trail";
@@ -1255,6 +1529,7 @@ document.getElementById("certName").textContent = HER_NAME;
 document.getElementById("certNextBtn").addEventListener("click", () => {
   showSection("s13");
 });
+
 /* 13. SPECIAL DELIVERY */
 const parcelBox = document.getElementById("parcelBox");
 const openParcelBtn = document.getElementById("openParcelBtn");
@@ -1264,7 +1539,6 @@ const acceptDeliveryBtn = document.getElementById("acceptDeliveryBtn");
 const cancelDeliveryBtn = document.getElementById("cancelDeliveryBtn");
 const deliveryMsg = document.getElementById("deliveryMsg");
 const deliveryNextBtn = document.getElementById("deliveryNextBtn");
-
 openParcelBtn.addEventListener("click", () => {
   openParcelBtn.textContent = "Opening... 📦";
   setTimeout(() => {
@@ -1273,11 +1547,9 @@ openParcelBtn.addEventListener("click", () => {
     parcelContent.classList.add("fade-in");
   }, 800);
 });
-
 braceletPhoto.addEventListener("click", () => {
   if (braceletPhoto.requestFullscreen) braceletPhoto.requestFullscreen();
 });
-
 acceptDeliveryBtn.addEventListener("click", () => {
   deliveryMsg.textContent = "Delivery accepted! Naman is keeping this forever 😏💝";
   acceptDeliveryBtn.classList.add("hidden");
@@ -1294,12 +1566,10 @@ acceptDeliveryBtn.addEventListener("click", () => {
     setTimeout(() => h.remove(), 1200);
   }
 });
-
 cancelDeliveryBtn.addEventListener("click", () => {
   deliveryMsg.textContent = "Too late, already shipped! 😂";
   if (navigator.vibrate) navigator.vibrate([50,50,50]);
 });
-
 deliveryNextBtn.addEventListener("click", () => {
   showSection("s14");
 });
@@ -1309,76 +1579,49 @@ const tttCells = document.querySelectorAll(".ttt-cell");
 const tttRoundText = document.getElementById("tttRoundText");
 const tttStatus = document.getElementById("tttStatus");
 const tttNextRoundBtn = document.getElementById("tttNextRoundBtn");
-
 let tttRound = 1;
 let tttBoardState = ["","","","","","","","",""];
 let tttPlayerTurn = true;
 let tttGameOver = false;
-
-const winPatterns = [
-  [0,1,2],[3,4,5],[6,7,8],
-  [0,3,6],[1,4,7],[2,5,8],
-  [0,4,8],[2,4,6]
-];
-
+const winPatterns = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function tttReset(round) {
   tttBoardState = ["","","","","","","","",""];
-  tttPlayerTurn = true;
-  tttGameOver = false;
-  tttRound = round;
+  tttPlayerTurn = true; tttGameOver = false; tttRound = round;
   tttRoundText.textContent = `Round ${round} of 3`;
-  tttStatus.textContent = round === 1 ? "Your turn! Tap a box 😊" :
-                          round === 2 ? "Your turn again! 😏" :
-                          "Final round — good luck! 😈";
+  tttStatus.textContent = round === 1 ? "Your turn! Tap a box 😊" : round === 2 ? "Your turn again! 😏" : "Final round — good luck! 😈";
   tttNextRoundBtn.style.display = "none";
-  tttCells.forEach(c => {
-    c.textContent = "";
-    c.classList.remove("x","o","win","disabled");
-  });
+  tttCells.forEach(c => { c.textContent = ""; c.classList.remove("x","o","win","disabled"); });
 }
-
 function tttCheckWinner() {
   for (let p of winPatterns) {
     const [a,b,c] = p;
-    if (tttBoardState[a] && tttBoardState[a] === tttBoardState[b] && tttBoardState[a] === tttBoardState[c]) {
-      return { winner: tttBoardState[a], pattern: p };
-    }
+    if (tttBoardState[a] && tttBoardState[a] === tttBoardState[b] && tttBoardState[a] === tttBoardState[c]) return { winner: tttBoardState[a], pattern: p };
   }
   if (tttBoardState.every(v => v !== "")) return { winner: "draw", pattern: null };
   return null;
 }
-
 function tttEndRound(result) {
   tttGameOver = true;
   tttCells.forEach(c => c.classList.add("disabled"));
   if (result.pattern) result.pattern.forEach(i => tttCells[i].classList.add("win"));
-
   if (result.winner === "X") {
     tttStatus.textContent = `🎉 You won Round ${tttRound}!`;
     if (tttRound < 3) {
       tttNextRoundBtn.style.display = "inline-block";
       tttNextRoundBtn.textContent = "Next Round ➡";
       tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
-    } else {
-      tttStatus.textContent = "🎉 You won!";
-      setTimeout(() => showSection("s15"), 1800);
-    }
+    } else { tttStatus.textContent = "🎉 You won!"; setTimeout(() => showSection("s15"), 1800); }
   } else if (result.winner === "O") {
     tttStatus.textContent = `😈 I won Round ${tttRound}!`;
     if (tttRound === 3) {
       setTimeout(() => {
         const p = document.createElement("div");
         p.className = "mini-popup";
-        p.style.left = "50%";
-        p.style.top = "50%";
+        p.style.left = "50%"; p.style.top = "50%";
         p.style.transform = "translate(-50%,-50%)";
-        p.style.maxWidth = "260px";
-        p.style.zIndex = "900";
+        p.style.maxWidth = "260px"; p.style.zIndex = "900";
         p.innerHTML = `Just forgot about it... let's move on to next 😏<br><button>Okay ➡</button>`;
-        p.querySelector("button").addEventListener("click", () => {
-          p.remove();
-          showSection("s15");
-        });
+        p.querySelector("button").addEventListener("click", () => { p.remove(); showSection("s15"); });
         document.body.appendChild(p);
       }, 600);
     } else {
@@ -1393,61 +1636,44 @@ function tttEndRound(result) {
     tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
   }
 }
-
 function tttBotMove() {
   const empty = tttBoardState.map((v,i) => v === "" ? i : -1).filter(i => i !== -1);
   if (empty.length === 0) return;
   let move;
-
   if (tttRound <= 2) {
     move = empty[Math.floor(Math.random() * empty.length)];
     if (Math.random() < 0.3) {
       for (let p of winPatterns) {
         const [a,b,c] = p;
         const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
-        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
-          move = [a,b,c][vals.indexOf("")];
-          break;
-        }
+        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) { move = [a,b,c][vals.indexOf("")]; break; }
       }
     }
   } else {
     for (let p of winPatterns) {
       const [a,b,c] = p;
       const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
-      if (vals.filter(v => v === "O").length === 2 && vals.includes("")) {
-        move = [a,b,c][vals.indexOf("")];
-        break;
-      }
+      if (vals.filter(v => v === "O").length === 2 && vals.includes("")) { move = [a,b,c][vals.indexOf("")]; break; }
     }
     if (move === undefined) {
       for (let p of winPatterns) {
         const [a,b,c] = p;
         const vals = [tttBoardState[a], tttBoardState[b], tttBoardState[c]];
-        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) {
-          move = [a,b,c][vals.indexOf("")];
-          break;
-        }
+        if (vals.filter(v => v === "X").length === 2 && vals.includes("")) { move = [a,b,c][vals.indexOf("")]; break; }
       }
     }
     if (move === undefined && tttBoardState[4] === "") move = 4;
     if (move === undefined) move = empty[Math.floor(Math.random() * empty.length)];
   }
-
   if (move !== undefined) {
     tttBoardState[move] = "O";
     tttCells[move].textContent = "O";
     tttCells[move].classList.add("o");
     const result = tttCheckWinner();
-    if (result) {
-      tttEndRound(result);
-    } else {
-      tttPlayerTurn = true;
-      tttStatus.textContent = "Your turn! 😊";
-    }
+    if (result) tttEndRound(result);
+    else { tttPlayerTurn = true; tttStatus.textContent = "Your turn! 😊"; }
   }
 }
-
 tttCells.forEach(cell => {
   cell.addEventListener("click", () => {
     if (tttGameOver || !tttPlayerTurn) return;
@@ -1475,36 +1701,14 @@ for (let i = 0; i < 8; i++) {
   d.style.animationDelay = (Math.random()*3) + "s";
   dropArea.appendChild(d);
 }
-document.getElementById("breakNextBtn").addEventListener("click", () => {
-  showSection("s16");
-});
-
-/* 16. REEL 1 */
-document.getElementById("reelNextBtn").addEventListener("click", () => {
-  showSection("s17");
-});
-
-/* 17. REEL 2 */
-document.getElementById("reel2NextBtn").addEventListener("click", () => {
-  showSection("s18");
-});
-
-/* 18. SONGS */
-document.getElementById("songNextBtn").addEventListener("click", () => {
-  showSection("s19");
-});
+document.getElementById("breakNextBtn").addEventListener("click", () => showSection("s16"));
+document.getElementById("reelNextBtn").addEventListener("click", () => showSection("s17"));
+document.getElementById("reel2NextBtn").addEventListener("click", () => showSection("s18"));
+document.getElementById("songNextBtn").addEventListener("click", () => showSection("s19"));
 
 /* 19. ADORABLE NUISANCE ZONE */
 let tapCount = 0;
-const tapMessages = [
-  "Seriously? Again? 😏",
-  "You're really persistent, huh? 😂",
-  "Okay okay, you win — you're cute! 🥰",
-  "Stop tapping! This button has feelings too 😤",
-  "Fine, one more tap... just kidding! 😜",
-  "You know what? You're actually adorable 💕",
-  "This is getting out of hand 😂"
-];
+const tapMessages = ["Seriously? Again? 😏","You're really persistent, huh? 😂","Okay okay, you win — you're cute! 🥰","Stop tapping! This button has feelings too 😤","Fine, one more tap... just kidding! 😜","You know what? You're actually adorable 💕","This is getting out of hand 😂"];
 document.getElementById("tapCounterBtn").addEventListener("click", () => {
   tapCount++;
   const msg = tapMessages[Math.min(tapCount - 1, tapMessages.length - 1)];
@@ -1512,11 +1716,7 @@ document.getElementById("tapCounterBtn").addEventListener("click", () => {
   if (navigator.vibrate) navigator.vibrate(50);
 });
 document.getElementById("fakeErrorBtn").addEventListener("click", () => {
-  const errors = [
-    "⚠️ Error 404: Cuteness not found — oh wait, it's you! 😅",
-    "⚠️ System overload: Too much drama detected 🎭",
-    "⚠️ Warning: Overthinking detected. Please smile to continue 😊"
-  ];
+  const errors = ["⚠️ Error 404: Cuteness not found — oh wait, it's you! 😅","⚠️ System overload: Too much drama detected 🎭","⚠️ Warning: Overthinking detected. Please smile to continue 😊"];
   document.getElementById("fakeErrorText").textContent = errors[Math.floor(Math.random() * errors.length)];
   if (navigator.vibrate) navigator.vibrate(80);
 });
@@ -1538,9 +1738,7 @@ document.getElementById("shakeBtn").addEventListener("click", () => {
   if (navigator.vibrate) navigator.vibrate([100,50,100,50,100]);
   setTimeout(() => document.body.classList.remove("screen-shake"), 500);
 });
-document.getElementById("nuisanceNextBtn").addEventListener("click", () => {
-  showSection("s20");
-});
+document.getElementById("nuisanceNextBtn").addEventListener("click", () => showSection("s20"));
 
 /* 20. MCQ EXAM */
 const mcqData = [
@@ -1555,26 +1753,21 @@ const mcqData = [
   { q: "Who is the bigger goofball?", correct: "Haley" },
   { q: "Who apologizes first?", correct: "Naman" }
 ];
-let mcqIndex = 0;
-let mcqScore = 0;
-
+let mcqIndex = 0, mcqScore = 0;
 function loadMcq() {
   const q = mcqData[mcqIndex];
   document.getElementById("mcqProgress").textContent = `Question ${mcqIndex + 1} of ${mcqData.length}`;
   document.getElementById("mcqQuestion").textContent = q.q;
   document.getElementById("mcqFeedback").textContent = "";
   const opts = document.getElementById("mcqOptions");
-  opts.innerHTML = "";
-  opts.style.minHeight = "120px";
+  opts.innerHTML = ""; opts.style.minHeight = "120px";
   const wrong = q.correct === "Naman" ? "Haley" : "Naman";
-  [q.correct, wrong].forEach((label, idx) => {
+  [q.correct, wrong].forEach(label => {
     const btn = document.createElement("button");
-    btn.className = "mcq-opt";
-    btn.textContent = label;
+    btn.className = "mcq-opt"; btn.textContent = label;
     if (label === wrong) {
       btn.classList.add("runner");
-      btn.style.left = "50%";
-      btn.style.top = "50%";
+      btn.style.left = "50%"; btn.style.top = "50%";
       btn.style.transform = "translate(-50%,-50%)";
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
@@ -1598,16 +1791,11 @@ function loadMcq() {
     opts.appendChild(btn);
   });
 }
-
 function nextMcq() {
   mcqIndex++;
-  if (mcqIndex >= mcqData.length) {
-    showMcqResult();
-  } else {
-    loadMcq();
-  }
+  if (mcqIndex >= mcqData.length) showMcqResult();
+  else loadMcq();
 }
-
 function showMcqResult() {
   document.getElementById("mcqQuestion").classList.add("hidden");
   document.getElementById("mcqOptions").classList.add("hidden");
@@ -1615,21 +1803,20 @@ function showMcqResult() {
   document.getElementById("mcqResult").classList.remove("hidden");
   document.getElementById("mcqScore").textContent = `${mcqScore}/10`;
   let gpa, grade, comment;
-  if (mcqScore === 10) { gpa = "4.0"; grade = "A+"; comment = "Perfect! You know everything 👑"; }
-  else if (mcqScore === 9) { gpa = "3.7"; grade = "A"; comment = "Almost perfect — just like Naman 😏"; }
-  else if (mcqScore === 8) { gpa = "3.3"; grade = "A-"; comment = "Good! Thoda aur dhyan do 📚"; }
-  else if (mcqScore === 7) { gpa = "3.0"; grade = "B+"; comment = "Not bad, but Naman ka credit do 😤"; }
-  else if (mcqScore === 6) { gpa = "2.7"; grade = "B"; comment = "Average — Haley, tumse better expect tha 😅"; }
-  else if (mcqScore === 5) { gpa = "2.3"; grade = "B-"; comment = "Re-exam dena padega! 📝"; }
-  else if (mcqScore === 4) { gpa = "2.0"; grade = "C"; comment = "Naman ne ye exam banaya hai kya? 😂"; }
-  else if (mcqScore === 3) { gpa = "1.7"; grade = "C-"; comment = "Haley, ye kya ho raha hai? 😱"; }
-  else if (mcqScore === 2) { gpa = "1.3"; grade = "D"; comment = "Fail! Par cute fail 😜"; }
-  else { gpa = "0.0"; grade = "F"; comment = "Naman ko block kar do 😂"; }
+  if (mcqScore === 10) { gpa="4.0"; grade="A+"; comment="Perfect! You know everything 👑"; }
+  else if (mcqScore === 9) { gpa="3.7"; grade="A"; comment="Almost perfect — just like Naman 😏"; }
+  else if (mcqScore === 8) { gpa="3.3"; grade="A-"; comment="Good! Thoda aur dhyan do 📚"; }
+  else if (mcqScore === 7) { gpa="3.0"; grade="B+"; comment="Not bad, but Naman ka credit do 😤"; }
+  else if (mcqScore === 6) { gpa="2.7"; grade="B"; comment="Average — Haley, tumse better expect tha 😅"; }
+  else if (mcqScore === 5) { gpa="2.3"; grade="B-"; comment="Re-exam dena padega! 📝"; }
+  else if (mcqScore === 4) { gpa="2.0"; grade="C"; comment="Naman ne ye exam banaya hai kya? 😂"; }
+  else if (mcqScore === 3) { gpa="1.7"; grade="C-"; comment="Haley, ye kya ho raha hai? 😱"; }
+  else if (mcqScore === 2) { gpa="1.3"; grade="D"; comment="Fail! Par cute fail 😜"; }
+  else { gpa="0.0"; grade="F"; comment="Naman ko block kar do 😂"; }
   document.getElementById("mcqGpa").textContent = gpa;
   document.getElementById("mcqGrade").textContent = grade;
   document.getElementById("mcqComment").textContent = comment;
 }
-
 document.getElementById("mcqRetryBtn").addEventListener("click", () => {
   mcqIndex = 0; mcqScore = 0;
   document.getElementById("mcqQuestion").classList.remove("hidden");
@@ -1638,9 +1825,7 @@ document.getElementById("mcqRetryBtn").addEventListener("click", () => {
   document.getElementById("mcqResult").classList.add("hidden");
   loadMcq();
 });
-document.getElementById("mcqNextBtn").addEventListener("click", () => {
-  showSection("s21");
-});
+document.getElementById("mcqNextBtn").addEventListener("click", () => showSection("s21"));
 loadMcq();
 
 /* 21. TIMER */
@@ -1648,20 +1833,14 @@ const startDate = new Date(FRIENDSHIP_START);
 function updateTimer() {
   const now = new Date();
   const diff = now - startDate;
-  const days = Math.floor(diff / (1000*60*60*24));
-  const hours = Math.floor((diff / (1000*60*60)) % 24);
-  const mins = Math.floor((diff / (1000*60)) % 60);
-  const secs = Math.floor((diff / 1000) % 60);
-  document.getElementById("tDays").textContent = days;
-  document.getElementById("tHours").textContent = hours;
-  document.getElementById("tMins").textContent = mins;
-  document.getElementById("tSecs").textContent = secs;
+  document.getElementById("tDays").textContent = Math.floor(diff / (1000*60*60*24));
+  document.getElementById("tHours").textContent = Math.floor((diff / (1000*60*60)) % 24);
+  document.getElementById("tMins").textContent = Math.floor((diff / (1000*60)) % 60);
+  document.getElementById("tSecs").textContent = Math.floor((diff / 1000) % 60);
 }
 updateTimer();
 setInterval(updateTimer, 1000);
-document.getElementById("timerNextBtn").addEventListener("click", () => {
-  showSection("s22");
-});
+document.getElementById("timerNextBtn").addEventListener("click", () => showSection("s22"));
 
 /* 22. WHATSAPP */
 document.getElementById("waBtn").addEventListener("click", () => {
