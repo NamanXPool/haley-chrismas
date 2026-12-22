@@ -251,41 +251,70 @@
   .certificate .cert-small {
     font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
   }
+
+  /* DEADPOOL + UNICORN GATE */
   #lockScreen {
     position:fixed; inset:0; z-index:9999;
-    background:linear-gradient(180deg,#fde2e4,#e2f0cb,#c8e7ff,#ffe5ec);
+    background:linear-gradient(135deg,#fde2e4 0%,#ffe5ec 40%,#e0f4ff 100%);
     display:flex; flex-direction:column; align-items:center;
     justify-content:center; padding:24px; text-align:center;
+    overflow:hidden;
   }
-  #lockScreen .lock-icon { font-size:4rem; margin-bottom:12px; animation:wobble 1s infinite alternate; }
+  .dp-float {
+    position:absolute; font-size:1.3rem; opacity:0.75;
+    animation:floatAround 8s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes floatAround {
+    0%,100% { transform:translate(0,0) rotate(0deg); }
+    25% { transform:translate(15px,-20px) rotate(10deg); }
+    50% { transform:translate(-10px,15px) rotate(-8deg); }
+    75% { transform:translate(10px,10px) rotate(6deg); }
+  }
+  .dp-big-icons {
+    font-size:3.4rem; margin-bottom:8px; position:relative; z-index:2;
+    animation:wobble 1.2s infinite alternate;
+  }
   @keyframes wobble { from{transform:rotate(-6deg) scale(1)} to{transform:rotate(6deg) scale(1.05)} }
-  #lockScreen h2 { font-size:1.4rem; color:#ff6b9d; margin-bottom:8px; }
-  #lockScreen .forget-line {
-    font-size:0.92rem; color:#8a7a9a; font-weight:bold;
-    margin-bottom:16px; font-style:italic;
+  #lockScreen h2 {
+    font-size:1.35rem; color:#c0392b; margin-bottom:8px;
+    text-shadow:2px 2px 0 #fff; position:relative; z-index:2;
+  }
+  #lockScreen .dp-sub {
+    font-size:0.95rem; color:#4a3f55; font-weight:bold;
+    margin-bottom:12px; position:relative; z-index:2;
+    line-height:1.5;
+  }
+  #lockScreen .dp-phrase-box {
+    background:#fff; border:3px dashed #c0392b; border-radius:14px;
+    padding:10px 16px; margin-bottom:14px; position:relative; z-index:2;
+    box-shadow:0 4px 12px rgba(192,57,43,0.25);
+  }
+  #lockScreen .dp-phrase-box p {
+    font-size:0.88rem; color:#8a7a9a; margin-bottom:4px;
+  }
+  #lockScreen .dp-phrase {
+    font-size:1.15rem; font-weight:bold; color:#c0392b;
+    letter-spacing:0.5px;
   }
   #lockInput {
-    font-family:inherit; font-size:1.1rem; padding:12px 16px;
+    font-family:inherit; font-size:1.05rem; padding:12px 16px;
     border:3px solid #ffb6c1; border-radius:16px; outline:none;
-    width:100%; max-width:280px; text-align:center; color:#5a4a6a;
-    background:#fff5f8;
+    width:100%; max-width:300px; text-align:center; color:#5a4a6a;
+    background:#fff5f8; position:relative; z-index:2;
   }
-  #lockInput:focus { border-color:#ff6b9d; box-shadow:0 0 0 4px rgba(255,107,157,0.15); }
+  #lockInput:focus { border-color:#c0392b; box-shadow:0 0 0 4px rgba(192,57,43,0.15); }
   #lockError {
-    color:#ff4d6d; font-weight:bold; min-height:24px;
-    margin-top:10px; font-size:0.9rem;
+    color:#c0392b; font-weight:bold; min-height:24px;
+    margin-top:10px; font-size:0.9rem; position:relative; z-index:2;
   }
   #lockScreen.shake { animation:lockShake .4s; }
   @keyframes lockShake {
     0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)}
     50%{transform:translateX(10px)} 75%{transform:translateX(-6px)}
   }
-  #forgotBtn {
-    margin-top:14px; background:transparent; border:none;
-    color:#ff6b9d; font-family:inherit; font-weight:bold;
-    font-size:0.95rem; cursor:pointer; text-decoration:underline;
-    position:relative; z-index:10000;
-  }
+
+  /* DELIVERY */
   .parcel-box {
     background:linear-gradient(135deg,#fff8e1,#ffe0b2);
     border:4px dashed #c9a227; border-radius:18px;
@@ -310,6 +339,8 @@
     cursor:pointer; transition:transform .2s; margin:10px auto; display:block;
   }
   .bracelet-photo:active { transform:scale(0.97); }
+
+  /* TTT */
   .ttt-board {
     display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
     max-width:280px; margin:14px auto;
@@ -327,6 +358,8 @@
   .ttt-cell.o { color:#6bb8ff; }
   .ttt-cell.win { background:linear-gradient(135deg,#b8e994,#7ed6a5); border-color:#7ed6a5; }
   .ttt-cell.disabled { pointer-events:none; opacity:0.9; }
+
+  /* BREAK */
   .break-section {
     background:linear-gradient(180deg,#e0f4ff,#c8e7ff) !important;
     border-color:#a8d8ff !important;
@@ -345,17 +378,23 @@
     20% { opacity:0.8; }
     100% { transform:translateY(320px); opacity:0; }
   }
+
+  /* REELS */
   .reel-embed { margin:12px auto; max-width:340px; border-radius:16px; overflow:hidden; }
   .reel-embed .instagram-media {
     margin:0 auto !important; min-width:100% !important;
     max-width:100% !important; border-radius:16px !important;
   }
+
+  /* SONGS */
   .song-card {
     background:linear-gradient(135deg,#fff0f5,#ffe4ec);
     border:2px solid #ffb6c1; border-radius:16px;
     padding:10px; margin:12px 0;
     box-shadow:0 4px 12px rgba(255,107,157,0.15);
   }
+
+  /* NUISANCE */
   .screen-shake { animation:screenShake .4s; }
   @keyframes screenShake {
     0%,100%{transform:translate(0,0)} 20%{transform:translate(-8px,4px) rotate(-1deg)}
@@ -363,6 +402,8 @@
     60%{transform:translate(-6px,3px) rotate(-0.5deg)}
     80%{transform:translate(6px,-3px) rotate(0.5deg)}
   }
+
+  /* MCQ */
   .mcq-question {
     font-size:1.08rem; font-weight:bold; color:#5a4a6a;
     min-height:50px; margin:10px 0; line-height:1.45;
@@ -386,6 +427,8 @@
     min-height:36px; font-weight:bold; color:#7ed6a5;
     margin-top:10px; font-size:1rem;
   }
+
+  /* WHATSAPP */
   .wa-box { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
   .wa-box textarea {
     font-family:inherit; font-size:0.95rem; padding:12px;
@@ -414,15 +457,18 @@
 </head>
 <body>
 
-<!-- 0. PASSWORD GATE -->
+<!-- 0. DEADPOOL + UNICORN GATE -->
 <div id="lockScreen">
-  <div class="lock-icon">🔐</div>
-  <h2>Enter Password</h2>
-  <p class="forget-line">If you don't know the password, you can forget it 😏</p>
+  <div class="dp-big-icons">💀🦄</div>
+  <h2>Well, well, well...</h2>
+  <p class="dp-sub">Welcome to my website, pretty girl 😏<br>Made this especially for you. Don't let it get to your head.</p>
+  <div class="dp-phrase-box">
+    <p>To enter, type this exactly:</p>
+    <div class="dp-phrase">"Haley is the real son"</div>
+  </div>
   <input type="text" id="lockInput" placeholder="Type here..." autocomplete="off">
-  <button class="btn yellow" id="lockBtn" style="margin-top:14px;">Unlock 🔓</button>
+  <button class="btn" id="lockBtn" style="margin-top:14px;background:linear-gradient(135deg,#c0392b,#ff4d4d);box-shadow:0 5px 0 rgba(192,57,43,0.5);">Enter 🔓</button>
   <div id="lockError"></div>
-  <button id="forgotBtn">Forgot Password?</button>
 </div>
 
 <!-- 1. SANTA -->
@@ -704,16 +750,38 @@
 const HER_NAME = "Haley";
 const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
-const SECRET_PASS = "wisesensai";
-/* 0. PASSWORD GATE */
+const SECRET_PASS = "haley is the real son";
+
+/* 0. DEADPOOL + UNICORN GATE */
 const lockScreen = document.getElementById("lockScreen");
 const lockInput = document.getElementById("lockInput");
 const lockBtn = document.getElementById("lockBtn");
 const lockError = document.getElementById("lockError");
-const forgotBtn = document.getElementById("forgotBtn");
+
+/* Floating Deadpool + Unicorn + cute emojis bg */
+const dpEmojis = ["💀","🦄","❤️","🖤","✨","🌸","💕","⚔️","🦄","💀"];
+for (let i = 0; i < 18; i++) {
+  const e = document.createElement("div");
+  e.className = "dp-float";
+  e.textContent = dpEmojis[Math.floor(Math.random()*dpEmojis.length)];
+  e.style.left = Math.random()*90 + "vw";
+  e.style.top = Math.random()*90 + "vh";
+  e.style.fontSize = (Math.random()*1.2 + 0.9) + "rem";
+  e.style.animationDuration = (Math.random()*6 + 5) + "s";
+  e.style.animationDelay = Math.random()*3 + "s";
+  lockScreen.appendChild(e);
+}
+
+const dpTaunts = [
+  "Nope. Try again, pretty girl 💀",
+  "Wrong! Maximum effort, Haley 😏",
+  "Not even close. Read it again 💀",
+  "Come on, it's literally written right there 😂",
+  "Wrong. Deadpool is disappointed 🦄"
+];
 
 function tryUnlock() {
-  const val = lockInput.value.toLowerCase().replace(/\s+/g, "");
+  const val = lockInput.value.toLowerCase().replace(/\s+/g, " ").trim();
   if (val === SECRET_PASS) {
     lockScreen.style.transition = "opacity .6s";
     lockScreen.style.opacity = "0";
@@ -732,24 +800,16 @@ function tryUnlock() {
       }
     }, 600);
   } else {
-    lockError.textContent = "Wrong password! Try again 😤";
+    lockError.textContent = dpTaunts[Math.floor(Math.random()*dpTaunts.length)];
     lockScreen.classList.add("shake");
     setTimeout(() => lockScreen.classList.remove("shake"), 400);
+    if (navigator.vibrate) navigator.vibrate(80);
   }
 }
 
 lockBtn.addEventListener("click", tryUnlock);
 lockInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") tryUnlock();
-});
-
-forgotBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  lockError.textContent = "Arey Haley... jo naam tumne mujhe sabse pehle diya tha, wahi hai! 😂";
-  lockError.style.color = "#ff6b9d";
-  lockError.style.fontSize = "0.95rem";
-  if (navigator.vibrate) navigator.vibrate(80);
 });
 
 /* SNOW */
