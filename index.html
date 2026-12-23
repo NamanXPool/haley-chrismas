@@ -317,7 +317,6 @@
   0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)}
   50%{transform:translateX(10px)} 75%{transform:translateX(-6px)}
 }
-/* Hamburger Menu Button */
 #menuBtn {
   position:fixed; top:14px; right:14px; z-index:1200;
   width:48px; height:48px;
@@ -398,7 +397,6 @@
   border-color:#ccc; color:#8a7a9a;
   cursor:not-allowed; box-shadow:none;
 }
-/* Tutorial Overlay */
 #tutorialOverlay {
   position:fixed; inset:0; z-index:1150;
   background:rgba(0,0,0,0.6);
@@ -860,7 +858,7 @@
   <button class="btn green" id="shakeBtn">Shake Screen 📳</button>
   <button class="btn yellow" id="nuisanceNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
-<div class="section hidden" id="20">
+<div class="section hidden" id="s20">
   <h2>📝 Naman vs Haley Exam</h2>
   <p id="mcqProgress" style="font-size:0.85rem;color:#8a7a9a;">Question 1 of 10</p>
   <div class="mcq-question" id="mcqQuestion"></div>
@@ -906,9 +904,6 @@ const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
 const SECRET_PASS = "haley is the real son";
 
-/* ============================================
-   HAMBURGER MENU + DRAWER
-   ============================================ */
 function openDrawer() {
   document.getElementById("drawerBackdrop").classList.add("show");
   document.getElementById("drawer").classList.add("show");
@@ -923,19 +918,18 @@ function showTutorial() {
   document.getElementById("menuBtn").classList.add("pulse");
 }
 function tutorialExplore() {
+  try { localStorage.setItem("haley_tutorial_seen", "true"); } catch(e) {}
   document.getElementById("tutorialOverlay").classList.remove("show");
   document.getElementById("menuBtn").classList.remove("pulse");
   openDrawer();
 }
 function tutorialLater() {
+  try { localStorage.setItem("haley_tutorial_seen", "true"); } catch(e) {}
   document.getElementById("tutorialOverlay").classList.remove("show");
   document.getElementById("menuBtn").classList.remove("pulse");
   showSection("s1");
 }
 
-/* ============================================
-   0. PASSWORD GATE + LOCALSTORAGE
-   ============================================ */
 const lockScreen = document.getElementById("lockScreen");
 const lockInput = document.getElementById("lockInput");
 const lockBtn = document.getElementById("lockBtn");
@@ -993,25 +987,17 @@ function tryUnlock() {
     if (navigator.vibrate) navigator.vibrate(80);
   }
 }
-
 lockBtn.addEventListener("click", tryUnlock);
-lockInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") tryUnlock();
-});
+lockInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
 
-/* AUTO-SKIP IF ALREADY UNLOCKED */
 setTimeout(() => {
   if (localStorage.getItem("haley_unlocked") === "true") {
     lockScreen.style.display = "none";
-    if (localStorage.getItem("haley_tutorial_seen") === "true") {
-      showSection("s1");
-    } else {
-      showTutorial();
-    }
+    if (localStorage.getItem("haley_tutorial_seen") === "true") showSection("s1");
+    else showTutorial();
   }
 }, 100);
 
-/* SNOW */
 for (let i = 0; i < 40; i++) {
   const s = document.createElement("div");
   s.className = "snow";
@@ -1023,7 +1009,6 @@ for (let i = 0; i < 40; i++) {
   document.body.appendChild(s);
 }
 
-/* SPARKLE TRAIL */
 document.addEventListener("pointerdown", (e) => {
   const h = document.createElement("div");
   h.className = "heart-trail";
@@ -1040,21 +1025,6 @@ function showSection(id) {
   el.classList.add("fade-in");
   setTimeout(() => el.scrollIntoView({behavior:"smooth", block:"center"}), 100);
 }
-
-/* ============================================
-   TUTORIAL SAVE
-   ============================================ */
-const origTutorialExplore = tutorialExplore;
-tutorialExplore = function() {
-  try { localStorage.setItem("haley_tutorial_seen", "true"); } catch(e) {}
-  origTutorialExplore();
-};
-const origTutorialLater = tutorialLater;
-tutorialLater = function() {
-  try { localStorage.setItem("haley_tutorial_seen", "true"); } catch(e) {}
-  origTutorialLater();
-};
-/* 1. SANTA */
 const santa = document.getElementById("santa");
 const santaMsg = document.getElementById("santaMsg");
 const prevBtn = document.getElementById("prevBtn");
@@ -1614,14 +1584,48 @@ document.getElementById("reelNextBtn").addEventListener("click", () => showSecti
 document.getElementById("reel2NextBtn").addEventListener("click", () => showSection("s18"));
 document.getElementById("songNextBtn").addEventListener("click", () => showSection("s19"));
 
+/* 19. ADORABLE NUISANCE ZONE — 30 HEART-TOUCHING TAP LINES */
 let tapCount = 0;
-const tapMessages = ["Seriously? Again? 😏","You're really persistent, huh? 😂","Okay okay, you win — you're cute! 🥰","Stop tapping! This button has feelings too 😤","Fine, one more tap... just kidding! 😜","You know what? You're actually adorable 💕","This is getting out of hand 😂"];
+const tapMessages = [
+  "Seriously? Again? 😏",
+  "You're really persistent, huh? 😂",
+  "Okay okay, you win — you're cute! 🥰",
+  "Stop tapping! This button has feelings too 😤",
+  "Fine, one more tap... just kidding! 😜",
+  "You know what? You're actually adorable 💕",
+  "This is getting out of hand 😂",
+  "You're like a little ray of sunshine, you know that? ☀️",
+  "Every tap reminds me how much you matter 💖",
+  "You make ordinary moments feel special ✨",
+  "The world is better with you in it 🌍",
+  "You have a heart of gold, Haley 💛",
+  "I hope you know how loved you are 💕",
+  "Your laugh is my favorite sound 🎵",
+  "You're the kind of person people remember forever 🌟",
+  "Never forget how amazing you are 👑",
+  "You bring joy wherever you go 🎉",
+  "Your kindness makes the world brighter 🌈",
+  "You're stronger than you think 💪",
+  "You deserve all the happiness in the universe 🌌",
+  "Thank you for being you 🥰",
+  "You're a blessing in disguise 🎁",
+  "Your presence is a gift 🎀",
+  "You make everything better just by being there 🌸",
+  "You're beautiful inside and out 💖",
+  "I'm so lucky to know you 🍀",
+  "You're my favorite person, always 💝",
+  "Keep being the amazing person you are ✨",
+  "You're not just special — you're irreplaceable 💎",
+  "I could tap this button forever and still mean every word 💕"
+];
 document.getElementById("tapCounterBtn").addEventListener("click", () => {
   tapCount++;
-  const msg = tapMessages[Math.min(tapCount - 1, tapMessages.length - 1)];
+  const idx = Math.min(tapCount - 1, tapMessages.length - 1);
+  const msg = tapMessages[idx];
   document.getElementById("tapCounterText").textContent = `Taps: ${tapCount} — ${msg}`;
   if (navigator.vibrate) navigator.vibrate(50);
 });
+
 document.getElementById("fakeErrorBtn").addEventListener("click", () => {
   const errors = ["⚠️ Error 404: Cuteness not found — oh wait, it's you! 😅","⚠️ System overload: Too much drama detected 🎭","⚠️ Warning: Overthinking detected. Please smile to continue 😊"];
   document.getElementById("fakeErrorText").textContent = errors[Math.floor(Math.random() * errors.length)];
@@ -1647,6 +1651,7 @@ document.getElementById("shakeBtn").addEventListener("click", () => {
 });
 document.getElementById("nuisanceNextBtn").addEventListener("click", () => showSection("s20"));
 
+/* 20. MCQ EXAM */
 const mcqData = [
   { q: "Who won the wrestling match?", correct: "Naman" },
   { q: "Who is stronger?", correct: "Naman" },
@@ -1734,6 +1739,7 @@ document.getElementById("mcqRetryBtn").addEventListener("click", () => {
 document.getElementById("mcqNextBtn").addEventListener("click", () => showSection("s21"));
 loadMcq();
 
+/* 21. TIMER */
 const startDate = new Date(FRIENDSHIP_START);
 function updateTimer() {
   const now = new Date();
@@ -1747,11 +1753,13 @@ updateTimer();
 setInterval(updateTimer, 1000);
 document.getElementById("timerNextBtn").addEventListener("click", () => showSection("s22"));
 
+/* 22. WHATSAPP */
 document.getElementById("waBtn").addEventListener("click", () => {
   const msg = document.getElementById("waText").value.trim() || "OMG this website is the best! 😂";
   window.open(`https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
 });
 
+/* INSTAGRAM EMBED */
 const igScript = document.createElement("script");
 igScript.async = true;
 igScript.src = "//www.instagram.com/embed.js";
