@@ -20,6 +20,7 @@
     position:fixed; top:-10px; color:#fff; pointer-events:none;
     font-size:1rem; opacity:.9; animation:fall linear infinite; z-index:1;
     text-shadow:0 0 6px rgba(255,255,255,0.8);
+    will-change:transform;
   }
   @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
   .heart-trail {
@@ -69,194 +70,13 @@
     background:linear-gradient(135deg,#d8d0e0,#b8aac8); color:#fff;
     box-shadow:0 5px 0 rgba(184,170,200,0.5);
   }
-  .santa-stage {
-    font-size:4.8rem; margin:12px 0; transition:transform .25s;
-    filter:drop-shadow(0 6px 10px rgba(255,107,157,0.3));
+  .hidden { display:none !important; }
+  .fade-in { animation:fadeIn .6s; }
+  @keyframes fadeIn {
+    from{opacity:0; transform:translateY(15px)}
+    to{opacity:1; transform:translateY(0)}
   }
-  .santa-stage.shake { animation:shake .35s; }
-  @keyframes shake {
-    0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px) rotate(-3deg)}
-    50%{transform:translateX(8px) rotate(3deg)} 75%{transform:translateX(-5px)}
-  }
-  .santa-msg {
-    min-height:44px; font-weight:bold; color:#ff6b9d;
-    margin:10px 0; font-size:1.02rem;
-  }
-.scanner-bar {
-  height:20px; background:#ffe5ec; border-radius:20px; overflow:hidden;
-  border:2px solid #ffb6c1; margin:12px 0;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,0.06);
-}
-.scanner-fill {
-  height:100%; width:0%; border-radius:20px;
-  background:linear-gradient(90deg,#ff9ec4,#ffd93d,#b8e994);
-  transition:width 2.4s ease;
-}
-.gift {
-  font-size:5.2rem; cursor:pointer; display:inline-block;
-  transition:transform .15s; user-select:none;
-  filter:drop-shadow(0 8px 12px rgba(255,107,157,0.3));
-}
-.gift.shake { animation:giftShake .4s; }
-@keyframes giftShake {
-  0%,100%{transform:rotate(0) scale(1)} 25%{transform:rotate(-14deg) scale(1.06)}
-  50%{transform:rotate(14deg) scale(1.06)} 75%{transform:rotate(-8deg) scale(1.03)}
-}
-.gift.open { animation:giftOpen .7s forwards; }
-@keyframes giftOpen {
-  0%{transform:scale(1)} 50%{transform:scale(1.5) rotate(12deg)}
-  100%{transform:scale(1.25) rotate(0)}
-}
-.question-box { position:relative; min-height:180px; }
-#noBtn {
-  position:absolute; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
-  color:#fff; border:3px solid #fff; border-radius:40px;
-  padding:12px 26px; font-family:inherit; font-weight:bold; font-size:1rem;
-  box-shadow:0 5px 0 rgba(255,107,157,0.4);
-  transition:left .12s, top .12s; z-index:50;
-}
-.no-msg {
-  min-height:44px; color:#ff6b9d; font-weight:bold;
-  margin-top:10px; font-size:1rem;
-}
-.popup-layer { position:fixed; inset:0; z-index:800; pointer-events:none; }
-.mini-popup {
-  position:fixed; background:linear-gradient(135deg,#fff,#fff5f8);
-  color:#5a4a6a; border:3px solid #ffb6c1; border-radius:16px;
-  padding:12px 16px; font-size:0.9rem; font-weight:bold;
-  box-shadow:0 8px 20px rgba(255,107,157,0.35);
-  pointer-events:auto; animation:popIn .3s; max-width:200px;
-}
-@keyframes popIn {
-  from{transform:scale(0.3); opacity:0} to{transform:scale(1); opacity:1}
-}
-.mini-popup button {
-  margin-top:8px; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
-  color:#fff; border:none; border-radius:20px;
-  padding:5px 14px; font-family:inherit; font-weight:bold;
-  font-size:0.8rem; cursor:pointer;
-  box-shadow:0 3px 0 rgba(255,107,157,0.4);
-}
-.scratch-wrap {
-  position:relative; width:100%; max-width:320px; height:160px;
-  margin:12px auto; border-radius:20px; overflow:hidden;
-  border:3px solid #ffb6c1; background:#fff;
-  box-shadow:0 8px 20px rgba(255,107,157,0.25);
-}
-.scratch-reveal {
-  position:absolute; inset:0; display:flex; align-items:center;
-  justify-content:center; padding:16px; color:#5a4a6a;
-  font-weight:bold; font-size:1rem; text-align:center;
-  background:linear-gradient(135deg,#fff0f5,#ffe4ec);
-  line-height:1.45;
-}
-#scratchCanvas {
-  position:absolute; inset:0; width:100%; height:100%;
-  cursor:crosshair; touch-action:none;
-}
-.env-row {
-  display:flex; flex-wrap:wrap; justify-content:center;
-  gap:12px; margin-top:6px;
-}
-.envelope {
-  background:linear-gradient(135deg,#fff,#fff5f8);
-  color:#5a4a6a; border:3px solid #ffb6c1; border-radius:16px;
-  padding:16px 12px; width:135px; font-size:0.85rem;
-  font-weight:bold; cursor:pointer;
-  box-shadow:0 5px 0 #ffb6c1, 0 8px 15px rgba(255,107,157,0.2);
-  transition:transform .15s; line-height:1.35;
-}
-.envelope:active { transform:scale(0.94) translateY(3px); }
-.env-content {
-  display:none; margin-top:14px;
-  background:linear-gradient(135deg,#fff,#fff5f8);
-  color:#5a4a6a; border-radius:16px; padding:14px;
-  font-size:0.93rem; border:2px dashed #ff9ec4; line-height:1.5;
-}
-.env-content.show { display:block; animation:popIn .3s; }
-.wheel-wrap { position:relative; width:230px; height:230px; margin:12px auto; }
-#wheelCanvas {
-  width:100%; height:100%; border-radius:50%;
-  border:6px solid #fff;
-  box-shadow:0 0 25px rgba(255,107,157,0.4), 0 8px 20px rgba(0,0,0,0.12);
-}
-.wheel-pointer {
-  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-  font-size:1.9rem; z-index:5;
-  filter:drop-shadow(0 3px 5px rgba(0,0,0,0.2));
-}
-.wheel-result {
-  min-height:48px; margin-top:12px; font-weight:bold;
-  color:#ff6b9d; font-size:1rem; line-height:1.4;
-}
-.voice-target {
-  font-size:1.12rem; font-weight:bold; color:#ff6b9d;
-  background:linear-gradient(135deg,#fff0f5,#ffe4ec);
-  padding:14px; border-radius:16px; margin:12px 0;
-  min-height:56px; display:flex; align-items:center;
-  justify-content:center; border:2px dashed #ffb6c1; line-height:1.4;
-}
-.voice-status {
-  min-height:44px; color:#7ed6a5; font-weight:bold;
-  margin-top:10px; font-size:0.98rem;
-}
-.timer-grid {
-  display:grid; grid-template-columns:repeat(4,1fr);
-  gap:10px; margin:14px 0;
-}
-.timer-box {
-  background:linear-gradient(135deg,#fff0f5,#ffe4ec);
-  border-radius:16px; padding:12px 4px;
-  border:2px solid #ffb6c1;
-  box-shadow:0 4px 10px rgba(255,107,157,0.15);
-}
-.timer-num { font-size:1.5rem; font-weight:bold; color:#ff6b9d; }
-.timer-label { font-size:0.72rem; color:#8a7a9a; font-weight:bold; }
-.trap-btn {
-  background:linear-gradient(135deg,#ff8a8a,#ff4d4d) !important;
-  font-size:1.15rem !important; animation:pulse 1s infinite;
-  box-shadow:0 5px 0 rgba(255,77,77,0.5) !important;
-}
-@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
-.countdown {
-  font-size:3rem; font-weight:bold; color:#ff6b9d;
-  min-height:80px; display:flex; align-items:center;
-  justify-content:center; text-shadow:2px 2px 0 #fff;
-}
-.boom { font-size:2.6rem; animation:boomShake .5s; }
-@keyframes boomShake {
-  0%,100%{transform:translate(0,0)} 20%{transform:translate(-10px,5px) rotate(-5deg)}
-  40%{transform:translate(10px,-5px) rotate(5deg)}
-  60%{transform:translate(-8px,3px) rotate(-3deg)}
-  80%{transform:translate(8px,-3px) rotate(3deg)}
-}
-.certificate {
-  background:linear-gradient(135deg,#fff8e1,#ffe0b2,#ffd6e0);
-  color:#5a4a6a; border:5px double #ffb6c1; border-radius:20px;
-  padding:22px 16px; margin:12px auto; max-width:350px;
-  font-family:'Georgia', serif;
-  box-shadow:0 10px 25px rgba(255,107,157,0.35); position:relative;
-}
-.certificate::before {
-  content:""; position:absolute; inset:8px;
-  border:2px dashed #ff9ec4; border-radius:14px; pointer-events:none;
-}
-.certificate h3 {
-  font-size:1.08rem; color:#ff6b9d; margin-bottom:10px; letter-spacing:1.5px;
-}
-.certificate .cert-name {
-  font-size:1.5rem; font-weight:bold; color:#ff6b9d; margin:12px 0;
-  text-decoration:underline; text-decoration-color:#ffb6c1;
-  text-decoration-style:wavy;
-}
-.certificate .cert-seal {
-  font-size:2.6rem; margin-top:12px;
-  filter:drop-shadow(0 3px 5px rgba(255,201,77,0.5));
-}
-.certificate .cert-small {
-  font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
-}
-/* Password Gate */
+/* ===== LOCK SCREEN ===== */
 #lockScreen {
   position:fixed; inset:0; z-index:9999;
   background:linear-gradient(135deg,#fde2e4 0%,#ffe5ec 40%,#e0f4ff 100%);
@@ -317,6 +137,8 @@
   0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)}
   50%{transform:translateX(10px)} 75%{transform:translateX(-6px)}
 }
+
+/* ===== MENU BUTTON ===== */
 #menuBtn {
   position:fixed; top:14px; right:14px; z-index:1200;
   width:48px; height:48px;
@@ -335,6 +157,8 @@
   0%,100% { box-shadow:0 5px 0 rgba(255,107,157,0.4), 0 0 0 0 rgba(255,217,61,0.7); }
   50% { box-shadow:0 5px 0 rgba(255,107,157,0.4), 0 0 0 14px rgba(255,217,61,0); }
 }
+
+/* ===== DRAWER ===== */
 #drawerBackdrop {
   position:fixed; inset:0; z-index:1300;
   background:rgba(0,0,0,0.5);
@@ -397,6 +221,8 @@
   border-color:#ccc; color:#8a7a9a;
   cursor:not-allowed; box-shadow:none;
 }
+
+/* ===== TUTORIAL ===== */
 #tutorialOverlay {
   position:fixed; inset:0; z-index:1150;
   background:rgba(0,0,0,0.6);
@@ -441,47 +267,266 @@
   background:linear-gradient(135deg,#ffe29a,#ffc94d); color:#5a4a6a;
   box-shadow:0 4px 0 rgba(255,201,77,0.5);
 }
-  .parcel-box {
-    background:linear-gradient(135deg,#fff8e1,#ffe0b2);
-    border:4px dashed #c9a227; border-radius:18px;
-    padding:18px; margin:12px auto; max-width:320px;
-    box-shadow:0 8px 20px rgba(201,162,39,0.25);
-    position:relative;
-  }
-  .parcel-box h3 { color:#8b6914; font-size:1.1rem; margin-bottom:6px; }
-  .parcel-track {
-    font-family:monospace; font-size:0.8rem; color:#8a7a9a;
-    background:#fff; border-radius:8px; padding:4px 8px;
-    display:inline-block; margin-bottom:8px;
-  }
-  .delivery-charge {
-    font-size:1.6rem; font-weight:bold; color:#ff4d4d;
-    animation:blink 1s infinite; margin:10px 0;
-  }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
-  .bracelet-photo {
-    width:100%; max-width:280px; border-radius:16px;
-    border:4px solid #fff; box-shadow:0 8px 20px rgba(255,107,157,0.35);
-    cursor:pointer; transition:transform .2s; margin:10px auto; display:block;
-  }
-  .bracelet-photo:active { transform:scale(0.97); }
-  .ttt-board {
-    display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
-    max-width:280px; margin:14px auto;
-  }
-  .ttt-cell {
-    aspect-ratio:1; background:linear-gradient(135deg,#fff0f5,#ffe4ec);
-    border:3px solid #ffb6c1; border-radius:16px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:2.2rem; font-weight:bold; cursor:pointer;
-    transition:transform .15s, background .2s; color:#ff6b9d;
-    box-shadow:0 4px 10px rgba(255,107,157,0.15);
-  }
-  .ttt-cell:active { transform:scale(0.93); }
-  .ttt-cell.x { color:#ff6b9d; }
-  .ttt-cell.o { color:#6bb8ff; }
-  .ttt-cell.win { background:linear-gradient(135deg,#b8e994,#7ed6a5); border-color:#7ed6a5; }
-  .ttt-cell.disabled { pointer-events:none; opacity:0.9; }
+/* ===== SANTA ===== */
+.santa-stage {
+  font-size:4.8rem; margin:12px 0; transition:transform .25s;
+  filter:drop-shadow(0 6px 10px rgba(255,107,157,0.3));
+}
+.santa-stage.shake { animation:shake .35s; }
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px) rotate(-3deg)}
+  50%{transform:translateX(8px) rotate(3deg)} 75%{transform:translateX(-5px)}
+}
+.santa-msg {
+  min-height:44px; font-weight:bold; color:#ff6b9d;
+  margin:10px 0; font-size:1.02rem;
+}
+
+/* ===== SCANNER ===== */
+.scanner-bar {
+  height:20px; background:#ffe5ec; border-radius:20px; overflow:hidden;
+  border:2px solid #ffb6c1; margin:12px 0;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.06);
+}
+.scanner-fill {
+  height:100%; width:0%; border-radius:20px;
+  background:linear-gradient(90deg,#ff9ec4,#ffd93d,#b8e994);
+  transition:width 2.4s ease;
+}
+
+/* ===== GIFT ===== */
+.gift {
+  font-size:5.2rem; cursor:pointer; display:inline-block;
+  transition:transform .15s; user-select:none;
+  filter:drop-shadow(0 8px 12px rgba(255,107,157,0.3));
+}
+.gift.shake { animation:giftShake .4s; }
+@keyframes giftShake {
+  0%,100%{transform:rotate(0) scale(1)} 25%{transform:rotate(-14deg) scale(1.06)}
+  50%{transform:rotate(14deg) scale(1.06)} 75%{transform:rotate(-8deg) scale(1.03)}
+}
+.gift.open { animation:giftOpen .7s forwards; }
+@keyframes giftOpen {
+  0%{transform:scale(1)} 50%{transform:scale(1.5) rotate(12deg)}
+  100%{transform:scale(1.25) rotate(0)}
+}
+
+/* ===== RUNAWAY NO ===== */
+.question-box { position:relative; min-height:220px; }
+#noBtn {
+  position:absolute; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
+  color:#fff; border:3px solid #fff; border-radius:40px;
+  padding:12px 26px; font-family:inherit; font-weight:bold; font-size:1rem;
+  box-shadow:0 5px 0 rgba(255,107,157,0.4);
+  transition:left .12s, top .12s; z-index:50;
+  left:50%; top:70%; transform:translateX(-50%);
+}
+.no-msg {
+  min-height:44px; color:#ff6b9d; font-weight:bold;
+  margin-top:10px; font-size:1rem;
+}
+
+/* ===== POPUPS ===== */
+.popup-layer { position:fixed; inset:0; z-index:800; pointer-events:none; }
+.mini-popup {
+  position:fixed; background:linear-gradient(135deg,#fff,#fff5f8);
+  color:#5a4a6a; border:3px solid #ffb6c1; border-radius:16px;
+  padding:14px 18px; font-size:1rem; font-weight:bold;
+  box-shadow:0 8px 20px rgba(255,107,157,0.35);
+  pointer-events:auto; animation:popIn .3s; max-width:240px;
+}
+@keyframes popIn {
+  from{transform:scale(0.3); opacity:0} to{transform:scale(1); opacity:1}
+}
+.mini-popup button {
+  margin-top:8px; background:linear-gradient(135deg,#ff9ec4,#ff6b9d);
+  color:#fff; border:none; border-radius:20px;
+  padding:5px 14px; font-family:inherit; font-weight:bold;
+  font-size:0.8rem; cursor:pointer;
+  box-shadow:0 3px 0 rgba(255,107,157,0.4);
+}
+
+/* ===== SCRATCH CARD ===== */
+.scratch-wrap {
+  position:relative; width:100%; max-width:320px; height:160px;
+  margin:12px auto; border-radius:20px; overflow:hidden;
+  border:3px solid #ffb6c1; background:#fff;
+  box-shadow:0 8px 20px rgba(255,107,157,0.25);
+}
+.scratch-reveal {
+  position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; padding:16px; color:#5a4a6a;
+  font-weight:bold; font-size:1rem; text-align:center;
+  background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+  line-height:1.45;
+}
+#scratchCanvas {
+  position:absolute; inset:0; width:100%; height:100%;
+  cursor:crosshair; touch-action:none;
+}
+
+/* ===== ENVELOPES ===== */
+.env-row {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:12px; margin-top:6px;
+}
+.envelope {
+  background:linear-gradient(135deg,#fff,#fff5f8);
+  color:#5a4a6a; border:3px solid #ffb6c1; border-radius:16px;
+  padding:16px 12px; width:135px; font-size:0.85rem;
+  font-weight:bold; cursor:pointer;
+  box-shadow:0 5px 0 #ffb6c1, 0 8px 15px rgba(255,107,157,0.2);
+  transition:transform .15s; line-height:1.35;
+}
+.envelope:active { transform:scale(0.94) translateY(3px); }
+.envelope.opened {
+  background:linear-gradient(135deg,#e8f5e0,#d4ecd0);
+  border-color:#7ed6a5;
+}
+.env-content {
+  display:none; margin-top:14px;
+  background:linear-gradient(135deg,#fff,#fff5f8);
+  color:#5a4a6a; border-radius:16px; padding:18px;
+  font-size:0.95rem; border:2px dashed #ff9ec4; line-height:1.7;
+  text-align:left;
+}
+.env-content.show { display:block; animation:popIn .3s; }
+/* ===== WHEEL ===== */
+.wheel-wrap { position:relative; width:230px; height:230px; margin:12px auto; }
+#wheelCanvas {
+  width:100%; height:100%; border-radius:50%;
+  border:6px solid #fff;
+  box-shadow:0 0 25px rgba(255,107,157,0.4), 0 8px 20px rgba(0,0,0,0.12);
+}
+.wheel-pointer {
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  font-size:1.9rem; z-index:5;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+}
+.wheel-result {
+  min-height:48px; margin-top:12px; font-weight:bold;
+  color:#ff6b9d; font-size:1rem; line-height:1.4;
+}
+
+/* ===== VOICE ===== */
+.voice-target {
+  font-size:1.12rem; font-weight:bold; color:#ff6b9d;
+  background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+  padding:14px; border-radius:16px; margin:12px 0;
+  min-height:56px; display:flex; align-items:center;
+  justify-content:center; border:2px dashed #ffb6c1; line-height:1.4;
+}
+.voice-status {
+  min-height:44px; color:#7ed6a5; font-weight:bold;
+  margin-top:10px; font-size:0.98rem;
+}
+
+/* ===== TRAP ===== */
+.trap-btn {
+  background:linear-gradient(135deg,#ff8a8a,#ff4d4d) !important;
+  font-size:1.15rem !important; animation:pulse 1s infinite;
+  box-shadow:0 5px 0 rgba(255,77,77,0.5) !important;
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+.countdown {
+  font-size:3rem; font-weight:bold; color:#ff6b9d;
+  min-height:80px; display:flex; align-items:center;
+  justify-content:center; text-shadow:2px 2px 0 #fff;
+}
+.boom { font-size:2.6rem; animation:boomShake .5s; }
+@keyframes boomShake {
+  0%,100%{transform:translate(0,0)} 20%{transform:translate(-10px,5px) rotate(-5deg)}
+  40%{transform:translate(10px,-5px) rotate(5deg)}
+  60%{transform:translate(-8px,3px) rotate(-3deg)}
+  80%{transform:translate(8px,-3px) rotate(3deg)}
+}
+
+/* ===== CERTIFICATE ===== */
+.certificate {
+  background:linear-gradient(135deg,#fff8e1,#ffe0b2,#ffd6e0);
+  color:#5a4a6a; border:5px double #ffb6c1; border-radius:20px;
+  padding:22px 16px; margin:12px auto; max-width:350px;
+  font-family:'Georgia', serif;
+  box-shadow:0 10px 25px rgba(255,107,157,0.35); position:relative;
+}
+.certificate::before {
+  content:""; position:absolute; inset:8px;
+  border:2px dashed #ff9ec4; border-radius:14px; pointer-events:none;
+}
+.certificate h3 {
+  font-size:1.08rem; color:#ff6b9d; margin-bottom:10px; letter-spacing:1.5px;
+}
+.certificate .cert-name {
+  font-size:1.5rem; font-weight:bold; color:#ff6b9d; margin:12px 0;
+  text-decoration:underline; text-decoration-color:#ffb6c1;
+  text-decoration-style:wavy;
+}
+.certificate .cert-seal {
+  font-size:2.6rem; margin-top:12px;
+  filter:drop-shadow(0 3px 5px rgba(255,201,77,0.5));
+}
+.certificate .cert-small {
+  font-size:0.75rem; color:#8a7a9a; margin-top:8px; font-style:italic;
+}
+
+/* ===== PARCEL ===== */
+.parcel-box {
+  background:linear-gradient(135deg,#fff8e1,#ffe0b2);
+  border:4px dashed #c9a227; border-radius:18px;
+  padding:18px; margin:12px auto; max-width:320px;
+  box-shadow:0 8px 20px rgba(201,162,39,0.25);
+  position:relative;
+}
+.parcel-box h3 { color:#8b6914; font-size:1.1rem; margin-bottom:6px; }
+.parcel-track {
+  font-family:monospace; font-size:0.8rem; color:#8a7a9a;
+  background:#fff; border-radius:8px; padding:4px 8px;
+  display:inline-block; margin-bottom:8px;
+}
+.delivery-charge {
+  font-size:1.6rem; font-weight:bold; color:#ff4d4d;
+  animation:blink 1s infinite; margin:10px 0;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+.bracelet-photo {
+  width:100%; max-width:280px; border-radius:16px;
+  border:4px solid #fff; box-shadow:0 8px 20px rgba(255,107,157,0.35);
+  cursor:pointer; transition:transform .2s; margin:10px auto; display:block;
+}
+.bracelet-photo:active { transform:scale(0.97); }
+
+/* Lightbox */
+#braceletLightbox {
+  position:fixed; inset:0; z-index:9500;
+  background:rgba(0,0,0,0.85);
+  display:none; align-items:center; justify-content:center;
+  padding:20px; cursor:pointer;
+}
+#braceletLightbox.show { display:flex; }
+#braceletLightbox img {
+  max-width:100%; max-height:90vh; border-radius:16px;
+  border:4px solid #fff; box-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+/* ===== TIC TAC TOE ===== */
+.ttt-board {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  max-width:280px; margin:14px auto;
+}
+.ttt-cell {
+  aspect-ratio:1; background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+  border:3px solid #ffb6c1; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.2rem; font-weight:bold; cursor:pointer;
+  transition:transform .15s, background .2s; color:#ff6b9d;
+  box-shadow:0 4px 10px rgba(255,107,157,0.15);
+}
+.ttt-cell:active { transform:scale(0.93); }
+.ttt-cell.x { color:#ff6b9d; }
+.ttt-cell.o { color:#6bb8ff; }
+.ttt-cell.win { background:linear-gradient(135deg,#b8e994,#7ed6a5); border-color:#7ed6a5; }
+.ttt-cell.disabled { pointer-events:none; opacity:0.9; }
+  /* ===== BREAK ===== */
   .break-section {
     background:linear-gradient(180deg,#e0f4ff,#c8e7ff) !important;
     border-color:#a8d8ff !important;
@@ -500,17 +545,23 @@
     20% { opacity:0.8; }
     100% { transform:translateY(320px); opacity:0; }
   }
+
+  /* ===== REELS ===== */
   .reel-embed { margin:12px auto; max-width:340px; border-radius:16px; overflow:hidden; }
   .reel-embed .instagram-media {
     margin:0 auto !important; min-width:100% !important;
     max-width:100% !important; border-radius:16px !important;
   }
+
+  /* ===== SONGS ===== */
   .song-card {
     background:linear-gradient(135deg,#fff0f5,#ffe4ec);
     border:2px solid #ffb6c1; border-radius:16px;
     padding:10px; margin:12px 0;
     box-shadow:0 4px 12px rgba(255,107,157,0.15);
   }
+
+  /* ===== SCREEN SHAKE ===== */
   .screen-shake { animation:screenShake .4s; }
   @keyframes screenShake {
     0%,100%{transform:translate(0,0)} 20%{transform:translate(-8px,4px) rotate(-1deg)}
@@ -518,25 +569,27 @@
     60%{transform:translate(-6px,3px) rotate(-0.5deg)}
     80%{transform:translate(6px,-3px) rotate(0.5deg)}
   }
+
+  /* ===== MCQ ===== */
   .mcq-question {
     font-size:1.08rem; font-weight:bold; color:#5a4a6a;
     min-height:50px; margin:10px 0; line-height:1.45;
   }
   .mcq-options {
     position:relative;
-    min-height:120px;
+    min-height:140px;
     display:flex;
-    gap:14px;
+    gap:16px;
     justify-content:center;
     align-items:center;
-    flex-wrap:nowrap;
     flex-direction:row;
+    flex-wrap:nowrap;
   }
   .mcq-opt {
     font-family:inherit;
     font-weight:bold;
     font-size:0.95rem;
-    padding:12px 22px;
+    padding:12px 20px;
     border:3px solid #fff;
     border-radius:40px;
     cursor:pointer;
@@ -546,16 +599,32 @@
     transition:left .12s, top .12s, transform .1s;
     z-index:10;
     white-space:nowrap;
+    flex:0 0 auto;
   }
   .mcq-opt.runner {
-    position:absolute;
-    white-space:nowrap;
+    position:relative;
   }
   .mcq-opt:active { transform:translateY(3px); }
   .mcq-feedback {
     min-height:36px; font-weight:bold; color:#7ed6a5;
     margin-top:10px; font-size:1rem;
   }
+
+  /* ===== TIMER ===== */
+  .timer-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:10px; margin:14px 0;
+  }
+  .timer-box {
+    background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+    border-radius:16px; padding:12px 4px;
+    border:2px solid #ffb6c1;
+    box-shadow:0 4px 10px rgba(255,107,157,0.15);
+  }
+  .timer-num { font-size:1.5rem; font-weight:bold; color:#ff6b9d; }
+  .timer-label { font-size:0.72rem; color:#8a7a9a; font-weight:bold; }
+
+  /* ===== WHATSAPP ===== */
   .wa-box { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
   .wa-box textarea {
     font-family:inherit; font-size:0.95rem; padding:12px;
@@ -574,21 +643,32 @@
   .wa-box button:active {
     transform:translateY(4px); box-shadow:0 1px 0 rgba(37,211,102,0.4);
   }
-  .hidden { display:none !important; }
-  .fade-in { animation:fadeIn .6s; }
-  @keyframes fadeIn {
-    from{opacity:0; transform:translateY(15px)}
-    to{opacity:1; transform:translateY(0)}
-  }
 </style>
 </head>
 <body>
+
+<!-- ===== LOCK SCREEN ===== -->
+<div id="lockScreen">
+  <div class="dp-big-icons">💀🦄</div>
+  <h2>Well, well, well...</h2>
+  <p class="dp-sub">Welcome to my website, pretty girl 😏<br>Made this especially for you. Don't let it get to your head.</p>
+  <div class="dp-phrase-box">
+    <p>To enter, type this exactly:</p>
+    <div class="dp-phrase">"Haley is the real son"</div>
+  </div>
+  <input type="text" id="lockInput" placeholder="Type here..." autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="btn" id="lockBtn" style="margin-top:14px;background:linear-gradient(135deg,#c0392b,#ff4d4d);box-shadow:0 5px 0 rgba(192,57,43,0.5);">Enter 🔓</button>
+  <div id="lockError"></div>
+</div>
+
+<!-- ===== MENU BUTTON ===== -->
 <button id="menuBtn" onclick="openDrawer()">
   <div class="bar"></div>
   <div class="bar"></div>
   <div class="bar"></div>
 </button>
 
+<!-- ===== DRAWER ===== -->
 <div id="drawerBackdrop" onclick="closeDrawer()"></div>
 <div id="drawer">
   <div class="drawer-header">
@@ -623,7 +703,7 @@
   <div class="drawer-item coming-soon"><span class="di-emoji">🏚️</span><span class="di-name">Secret Basement</span><span class="di-arrow">🔒</span></div>
   <div class="drawer-item coming-soon"><span class="di-emoji">🎵</span><span class="di-name">Christmas Music Box</span><span class="di-arrow">🔒</span></div>
 </div>
-
+<!-- ===== TUTORIAL ===== -->
 <div id="tutorialOverlay">
   <div class="tutorial-box">
     <div class="tutorial-arrow">↗️</div>
@@ -639,19 +719,7 @@
   </div>
 </div>
 
-<div id="lockScreen">
-  <div class="dp-big-icons">💀🦄</div>
-  <h2>Well, well, well...</h2>
-  <p class="dp-sub">Welcome to my website, pretty girl 😏<br>Made this especially for you. Don't let it get to your head.</p>
-  <div class="dp-phrase-box">
-    <p>To enter, type this exactly:</p>
-    <div class="dp-phrase">"Haley is the real son"</div>
-  </div>
-  <input type="text" id="lockInput" placeholder="Type here..." autocomplete="off">
-  <button class="btn" id="lockBtn" style="margin-top:14px;background:linear-gradient(135deg,#c0392b,#ff4d4d);box-shadow:0 5px 0 rgba(192,57,43,0.5);">Enter 🔓</button>
-  <div id="lockError"></div>
-</div>
-
+<!-- ===== SECTION 1: GANGSTER SANTA ===== -->
 <div class="section hidden" id="s1">
   <h2>🎅 Gangster Santa</h2>
   <div class="santa-stage" id="santa">🎅🔫</div>
@@ -661,6 +729,7 @@
   <button class="btn" id="exitBtn">Exit ❌</button>
 </div>
 
+<!-- ===== SECTION 2: HALEY-O-METER ===== -->
 <div class="section hidden" id="s2">
   <h2>📊 Haley-o-Meter</h2>
   <p id="scanText">Scanning behavior...</p>
@@ -668,12 +737,14 @@
   <p id="scanResult" style="font-weight:bold;color:#ff6b9d;"></p>
 </div>
 
+<!-- ===== SECTION 3: GIFT BOX ===== -->
 <div class="section hidden" id="s3">
   <h2>🎁 Shaking Christmas Gift</h2>
   <p id="giftText">Tap the gift box!</p>
   <div class="gift" id="giftBox">🎁</div>
 </div>
 
+<!-- ===== SECTION 4: RUNAWAY NO ===== -->
 <div class="section hidden" id="s4">
   <h2>💘 A Very Important Question</h2>
   <p>Do you agree that I'm your best and cutest friend? 😏</p>
@@ -685,17 +756,20 @@
   <div class="no-msg" id="noMsg"></div>
 </div>
 
+<!-- ===== SECTION 5: COMPLIMENT GENERATOR ===== -->
 <div class="section hidden" id="s5">
   <h2>💬 Best Quality Generator</h2>
   <button class="btn blue" id="compBtn">Click to see your best quality ✨</button>
   <p id="compText" style="margin-top:12px;font-weight:bold;color:#ff6b9d;min-height:44px;"></p>
 </div>
+<!-- ===== SECTION 6: DO NOT PRESS ===== -->
 <div class="section hidden" id="s6">
   <h2>🚨 Do NOT Press</h2>
   <button class="btn" id="dangerBtn" style="background:linear-gradient(135deg,#ff8a8a,#ff4d4d);font-size:1.1rem;box-shadow:0 5px 0 rgba(255,77,77,0.5);">DO NOT PRESS ⛔</button>
 </div>
 <div class="popup-layer" id="popupLayer"></div>
 
+<!-- ===== SECTION 7: SCRATCH CARD ===== -->
 <div class="section hidden" id="s7">
   <h2>💳 Secret Scratch Card</h2>
   <p>Scratch with your finger 👆</p>
@@ -705,6 +779,7 @@
   </div>
 </div>
 
+<!-- ===== SECTION 8: ENVELOPES ===== -->
 <div class="section hidden" id="s8">
   <h2>💌 Open When...</h2>
   <div class="env-row">
@@ -715,6 +790,7 @@
   <div class="env-content" id="envContent"></div>
 </div>
 
+<!-- ===== SECTION 9: SPIN WHEEL ===== -->
 <div class="section hidden" id="s9">
   <h2>🎡 Christmas Treat Wheel</h2>
   <div class="wheel-wrap">
@@ -725,6 +801,7 @@
   <div class="wheel-result" id="wheelResult"></div>
 </div>
 
+<!-- ===== SECTION 10: VOICE CHALLENGE ===== -->
 <div class="section hidden" id="s10">
   <h2>🎤 Say It Back Challenge</h2>
   <p>Tap the button, then say this out loud:</p>
@@ -733,6 +810,7 @@
   <div class="voice-status" id="voiceStatus"></div>
 </div>
 
+<!-- ===== SECTION 11: TRAP BUTTON ===== -->
 <div class="section hidden" id="s11">
   <h2>💣 Trap Button</h2>
   <p>I dare you to press it. You won't. 😏</p>
@@ -740,6 +818,7 @@
   <div class="countdown" id="countdown"></div>
 </div>
 
+<!-- ===== SECTION 12: CERTIFICATE ===== -->
 <div class="section hidden" id="s12">
   <h2>🏆 Official Certificate</h2>
   <p>Presented to...</p>
@@ -752,6 +831,8 @@
   </div>
   <button class="btn yellow" id="certNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
+
+<!-- ===== SECTION 13: SPECIAL DELIVERY ===== -->
 <div class="section hidden" id="s13">
   <h2>📦 Special Delivery</h2>
   <div class="parcel-box" id="parcelBox">
@@ -771,6 +852,11 @@
   <button class="btn yellow hidden" id="deliveryNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
 
+<!-- Bracelet Lightbox -->
+<div id="braceletLightbox" onclick="this.classList.remove('show')">
+  <img src="Bracelet.jpg" alt="Bracelet">
+</div>
+<!-- ===== SECTION 14: TIC TAC TOE ===== -->
 <div class="section hidden" id="s14">
   <h2>🎮 Tic Tac Toe</h2>
   <p id="tttRoundText">Round 1 of 3</p>
@@ -786,9 +872,9 @@
     <div class="ttt-cell" data-i="7"></div>
     <div class="ttt-cell" data-i="8"></div>
   </div>
-  <button class="btn yellow" id="tttNextRoundBtn" style="display:none;margin-top:14px;">Next Round ➡</button>
 </div>
 
+<!-- ===== SECTION 15: WHAT-UH BREAK ===== -->
 <div class="section break-section hidden" id="s15">
   <h2 class="break-title">💧 What-uh Break 💧</h2>
   <p style="font-weight:bold;color:#4d96ff;">Go drink some water, Haley! Stay hydrated 😌</p>
@@ -796,6 +882,7 @@
   <button class="btn blue" id="breakNextBtn">I drank water ✅</button>
 </div>
 
+<!-- ===== SECTION 16: INSTAGRAM REEL 1 ===== -->
 <div class="section hidden" id="s16">
   <h2>📸 Instagram Reel 1</h2>
   <p>Watch this... it's about you 😏</p>
@@ -810,6 +897,7 @@
   <button class="btn yellow" id="reelNextBtn">Next ➡</button>
 </div>
 
+<!-- ===== SECTION 17: INSTAGRAM REEL 2 ===== -->
 <div class="section hidden" id="s17">
   <h2>📸 Instagram Reel 2</h2>
   <p>One more... you'll like this 😜</p>
@@ -824,22 +912,23 @@
   <button class="btn yellow" id="reel2NextBtn">Next ➡</button>
 </div>
 
+<!-- ===== SECTION 18: SONG COMPARISON ===== -->
 <div class="section hidden" id="s18">
   <h2>🎵 Song Comparison</h2>
   <p>These songs remind me of you 🎧</p>
   <div class="song-card">
     <p style="font-weight:bold;color:#ff6b9d;">Song 1</p>
-    <iframe style="border-radius:12px"
+    <iframe style="border-radius:12px;border:0"
       src="https://open.spotify.com/embed/track/2eAvDnpXP5W0cVtiI0PUxV?utm_source=generator"
-      width="100%" height="152" frameBorder="0"
+      width="100%" height="152"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       loading="lazy"></iframe>
   </div>
   <div class="song-card">
     <p style="font-weight:bold;color:#ff6b9d;">Song 2</p>
-    <iframe style="border-radius:12px"
+    <iframe style="border-radius:12px;border:0"
       src="https://open.spotify.com/embed/track/6IRaKuvi0xSlVtVYfjfRTG?utm_source=generator"
-      width="100%" height="152" frameBorder="0"
+      width="100%" height="152"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       loading="lazy"></iframe>
   </div>
@@ -847,6 +936,7 @@
   <button class="btn green" id="songNextBtn">Next ➡</button>
 </div>
 
+<!-- ===== SECTION 19: ADORABLE NUISANCE ZONE ===== -->
 <div class="section hidden" id="s19">
   <h2>😈 Adorable Nuisance Zone</h2>
   <p>Tap the button below. I dare you. 😏</p>
@@ -858,6 +948,8 @@
   <button class="btn green" id="shakeBtn">Shake Screen 📳</button>
   <button class="btn yellow" id="nuisanceNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
+
+<!-- ===== SECTION 20: MCQ EXAM ===== -->
 <div class="section hidden" id="s20">
   <h2>📝 Naman vs Haley Exam</h2>
   <p id="mcqProgress" style="font-size:0.85rem;color:#8a7a9a;">Question 1 of 10</p>
@@ -876,6 +968,7 @@
   </div>
 </div>
 
+<!-- ===== SECTION 21: FRIENDSHIP TIMER ===== -->
 <div class="section hidden" id="s21">
   <h2>⏱️ Friendship Timer</h2>
   <p>We've been friends for:</p>
@@ -889,6 +982,7 @@
   <button class="btn green" id="timerNextBtn" style="margin-top:14px;">Next ➡</button>
 </div>
 
+<!-- ===== SECTION 22: WHATSAPP REPLY ===== -->
 <div class="section hidden" id="s22">
   <h2>💬 Send Me Your Reaction</h2>
   <p>Reply on WhatsApp to let me know what you think 😜</p>
@@ -897,13 +991,13 @@
     <button id="waBtn">Send on WhatsApp 📲</button>
   </div>
 </div>
-
 <script>
 const HER_NAME = "Haley";
 const MY_WHATSAPP = "917972970689";
 const FRIENDSHIP_START = "2026-06-09T07:14:00+05:30";
 const SECRET_PASS = "haley is the real son";
 
+/* ===== DRAWER ===== */
 function openDrawer() {
   document.getElementById("drawerBackdrop").classList.add("show");
   document.getElementById("drawer").classList.add("show");
@@ -913,6 +1007,7 @@ function closeDrawer() {
   document.getElementById("drawer").classList.remove("show");
 }
 
+/* ===== TUTORIAL ===== */
 function showTutorial() {
   document.getElementById("tutorialOverlay").classList.add("show");
   document.getElementById("menuBtn").classList.add("pulse");
@@ -930,6 +1025,7 @@ function tutorialLater() {
   showSection("s1");
 }
 
+/* ===== LOCK SCREEN ===== */
 const lockScreen = document.getElementById("lockScreen");
 const lockInput = document.getElementById("lockInput");
 const lockBtn = document.getElementById("lockBtn");
@@ -953,13 +1049,16 @@ const dpTaunts = [
   "Wrong! Maximum effort, Haley 😏",
   "Not even close. Read it again 💀",
   "Come on, it's literally written right there 😂",
-  "Wrong. Deadpool is disappointed 🦄"
+  "Wrong. Deadpool is disappointed 🦄",
+  "That's not it. Try harder! 😤",
+  "Access denied. Cute try though 😏"
 ];
 
 function tryUnlock() {
   const val = lockInput.value.toLowerCase().replace(/\s+/g, " ").trim();
   if (val === SECRET_PASS) {
     try { localStorage.setItem("haley_unlocked", "true"); } catch(e) {}
+    lockError.textContent = "";
     lockScreen.style.transition = "opacity .6s";
     lockScreen.style.opacity = "0";
     setTimeout(() => {
@@ -972,7 +1071,7 @@ function tryUnlock() {
       for (let i = 0; i < 30; i++) {
         const h = document.createElement("div");
         h.className = "heart-trail";
-        h.textContent = ["🎉","🎊","✨","💕","🌸","⭐"][Math.floor(Math.random()*6)];
+        h.textContent = ["🎉","🎊","✨","💕","🌸","⭐","🎄"][Math.floor(Math.random()*7)];
         h.style.left = Math.random()*window.innerWidth + "px";
         h.style.top = Math.random()*window.innerHeight + "px";
         h.style.position = "fixed";
@@ -985,6 +1084,8 @@ function tryUnlock() {
     lockScreen.classList.add("shake");
     setTimeout(() => lockScreen.classList.remove("shake"), 400);
     if (navigator.vibrate) navigator.vibrate(80);
+    lockInput.value = "";
+    lockInput.focus();
   }
 }
 lockBtn.addEventListener("click", tryUnlock);
@@ -995,10 +1096,13 @@ setTimeout(() => {
     lockScreen.style.display = "none";
     if (localStorage.getItem("haley_tutorial_seen") === "true") showSection("s1");
     else showTutorial();
+  } else {
+    setTimeout(() => lockInput.focus(), 300);
   }
 }, 100);
 
-for (let i = 0; i < 40; i++) {
+/* ===== SNOWFLAKES ===== */
+for (let i = 0; i < 30; i++) {
   const s = document.createElement("div");
   s.className = "snow";
   s.textContent = ["❄","❅","❆","•","✦"][Math.floor(Math.random()*5)];
@@ -1009,6 +1113,7 @@ for (let i = 0; i < 40; i++) {
   document.body.appendChild(s);
 }
 
+/* ===== HEART TRAIL ===== */
 document.addEventListener("pointerdown", (e) => {
   const h = document.createElement("div");
   h.className = "heart-trail";
@@ -1019,12 +1124,14 @@ document.addEventListener("pointerdown", (e) => {
   setTimeout(() => h.remove(), 1000);
 });
 
+/* ===== SHOW SECTION ===== */
 function showSection(id) {
   const el = document.getElementById(id);
   el.classList.remove("hidden");
   el.classList.add("fade-in");
   setTimeout(() => el.scrollIntoView({behavior:"smooth", block:"center"}), 100);
 }
+/* ===== SECTION 1: SANTA ===== */
 const santa = document.getElementById("santa");
 const santaMsg = document.getElementById("santaMsg");
 const prevBtn = document.getElementById("prevBtn");
@@ -1051,8 +1158,6 @@ exitBtn.addEventListener("click", () => {
   setTimeout(() => {
     nextBtn.classList.remove("hidden");
     nextBtn.textContent = "Next ➡";
-    nextBtn.style.background = "linear-gradient(135deg,#ff9ec4,#ff6b9d)";
-    nextBtn.style.color = "#fff";
     nextBtn.classList.add("fade-in");
     santaMsg.textContent = "😅 Just kidding! Press Next to continue...";
     santa.style.transform = "scale(1)";
@@ -1063,6 +1168,7 @@ nextBtn.addEventListener("click", () => {
   startScanner();
 });
 
+/* ===== SECTION 2: SCANNER ===== */
 let scannerStarted = false;
 function startScanner() {
   if (scannerStarted) return;
@@ -1079,6 +1185,7 @@ function startScanner() {
   }, 2400);
 }
 
+/* ===== SECTION 3: GIFT BOX ===== */
 const giftBox = document.getElementById("giftBox");
 const giftText = document.getElementById("giftText");
 let giftTaps = 0;
@@ -1111,6 +1218,7 @@ giftBox.addEventListener("click", () => {
   }
 });
 
+/* ===== SECTION 4: RUNAWAY NO (NO SWAP) ===== */
 const noBtn = document.getElementById("noBtn");
 const noMsg = document.getElementById("noMsg");
 const qBox = document.getElementById("qBox");
@@ -1122,47 +1230,29 @@ const noMessages = [
   "Such ego? Come on, press YES! 🥺",
   "Just press YES already! 😂"
 ];
-function attachNoRunner(btn) {
-  btn.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    noMsg.textContent = noMessages[Math.floor(Math.random()*noMessages.length)];
-    const rect = qBox.getBoundingClientRect();
-    const btnW = btn.offsetWidth, btnH = btn.offsetHeight;
-    const maxX = rect.width - btnW - 5;
-    const maxY = rect.height - btnH - 5;
-    btn.style.left = Math.random()*maxX + "px";
-    btn.style.top = Math.random()*maxY + "px";
-  });
-}
-attachNoRunner(noBtn);
-function handleYesClick() {
-  noMsg.textContent = "Nice try! But now the buttons have swapped! 😂";
-  yesBtn.textContent = "NO 😤";
-  yesBtn.style.background = "linear-gradient(135deg,#ff9ec4,#ff6b9d)";
-  yesBtn.style.color = "#fff";
-  yesBtn.style.position = "absolute";
-  yesBtn.style.left = "0px";
-  yesBtn.style.top = "0px";
-  yesBtn.style.zIndex = "50";
-  noBtn.textContent = "YES 😊";
-  noBtn.style.background = "linear-gradient(135deg,#b8e994,#7ed6a5)";
-  noBtn.style.color = "#2d5a3d";
-  noBtn.style.position = "static";
-  noBtn.style.left = "auto";
-  noBtn.style.top = "auto";
-  noBtn.style.zIndex = "1";
-  attachNoRunner(yesBtn);
-  noBtn.onclick = () => {
-    noMsg.textContent = "Awww! I knew it! 😍";
-    setTimeout(() => showSection("s5"), 1200);
-  };
-}
-yesBtn.addEventListener("click", handleYesClick);
+noBtn.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  noMsg.textContent = noMessages[Math.floor(Math.random()*noMessages.length)];
+  const rect = qBox.getBoundingClientRect();
+  const btnW = noBtn.offsetWidth, btnH = noBtn.offsetHeight;
+  const maxX = rect.width - btnW - 5;
+  const maxY = rect.height - btnH - 5;
+  noBtn.style.left = Math.random()*maxX + "px";
+  noBtn.style.top = Math.random()*maxY + "px";
+  noBtn.style.transform = "none";
+});
+yesBtn.addEventListener("click", () => {
+  noMsg.textContent = "Nice try! But you have to press NO 😏";
+  if (navigator.vibrate) navigator.vibrate(40);
+});
+let noCaught = false;
 noBtn.addEventListener("click", () => {
+  if (noCaught) return;
+  noCaught = true;
   noMsg.textContent = "Awww! I knew it! 😍";
   setTimeout(() => showSection("s5"), 1200);
 });
-
+/* ===== SECTION 5: COMPLIMENT ===== */
 const compBtn = document.getElementById("compBtn");
 const compText = document.getElementById("compText");
 let compTries = 0;
@@ -1185,24 +1275,40 @@ compBtn.addEventListener("click", () => {
     setTimeout(() => showSection("s6"), 1800);
   }
 });
+
+/* ===== SECTION 6: DO NOT PRESS — 20 POPUPS ===== */
 const dangerBtn = document.getElementById("dangerBtn");
 const popupLayer = document.getElementById("popupLayer");
 const popupMessages = [
   "Smile right now! 😊",
-  "Stop overthinking! 🛑",
-  "Smile one more time, you look pretty 😏",
+  "Stop overthinking, you goofball! 🛑",
+  "Smile one more time — you look pretty when you do 😏",
   "Talking to you makes my day better 💬",
   "You're too cute for this world 🥰",
-  "Just one more smile, please 😁"
+  "Just one more smile, please 😁",
+  "Warning: Too much cuteness detected 🚨",
+  "Haley.exe has stopped working — please smile to restart 😂",
+  "Alert! Drama Queen approaching 👑",
+  "You just pressed a button. Congratulations, you're officially goofy 🎉",
+  "This popup is legally required to tell you: you're awesome 💖",
+  "Error 404: Bad mood not found 😌",
+  "Santa is watching. And he's impressed 🎅",
+  "You've been officially declared: The Best Friend Ever 🏆",
+  "Caution: May cause excessive smiling 😁",
+  "This is your daily reminder that you matter 💕",
+  "Popup #17 says: You're doing great, Haley 🌟",
+  "Warning: Goofiness levels critical ⚠️",
+  "You can't escape the popups. Accept your fate 😂",
+  "Last popup — but the love is infinite ♾️"
 ];
 let popupsOpened = 0;
 dangerBtn.addEventListener("click", () => {
   if (popupsOpened > 0) return;
   popupsOpened++;
   popupMessages.forEach((msg, i) => {
-    setTimeout(() => createPopup(msg), i * 200);
+    setTimeout(() => createPopup(msg), i * 180);
   });
-  setTimeout(() => showSection("s7"), 1500);
+  setTimeout(() => showSection("s7"), 3800);
 });
 function createPopup(msg) {
   const p = document.createElement("div");
@@ -1214,6 +1320,7 @@ function createPopup(msg) {
   popupLayer.appendChild(p);
 }
 
+/* ===== SECTION 7: SCRATCH CARD ===== */
 const canvas = document.getElementById("scratchCanvas");
 const ctx = canvas.getContext("2d");
 let scratchInitialized = false;
@@ -1262,10 +1369,6 @@ function checkScratchProgress() {
     setTimeout(() => showSection("s8"), 1200);
   }
 }
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) initScratch(); });
-}, {threshold: 0.3});
-observer.observe(document.getElementById("s7"));
 canvas.addEventListener("pointerdown", (e) => { isDrawing = true; scratch(e); });
 canvas.addEventListener("pointermove", (e) => { if (isDrawing) scratch(e); });
 canvas.addEventListener("pointerup", () => isDrawing = false);
@@ -1274,27 +1377,48 @@ canvas.addEventListener("touchstart", (e) => { isDrawing = true; scratch(e); }, 
 canvas.addEventListener("touchmove", (e) => { if (isDrawing) scratch(e); }, {passive:false});
 canvas.addEventListener("touchend", () => isDrawing = false);
 
+/* ===== SECTION 8: ENVELOPES — HEART-TOUCHING ===== */
 const envData = {
-  mad: { title: "Open when you're mad at me 😤", text: `Okay listen, ${HER_NAME}... let it go, please! 🥺 I'm sorry (even if I did nothing wrong 😏). Otherwise, no chocolate for you! 🍫 Deal?` },
-  low: { title: "Open when you feel low 🥺", text: "Hey, listen. You're stronger than you think, and even on your worst days, you matter to so many people. One step at a time, okay? I'm always here. 🤍" },
-  christmas: { title: "Open on Christmas 🎄", text: "Merry Christmas! 🎅✨ Just want you to know that having you as my friend is the best gift of my life. Stay goofy, stay happy, and keep smiling! ❤️" }
+  mad: {
+    title: "Open when you're mad at me 😤",
+    text: `Hey Haley,<br><br>
+    I know you're upset right now, and honestly, you have every right to be. Maybe I said something stupid, maybe I wasn't there when you needed me, or maybe I just didn't understand what you were going through. Whatever it is, I'm sorry. Not the kind of sorry that's just words — the kind that actually means it.<br><br>
+    You're not just someone I talk to. You're the person who makes my boring days feel less empty, who laughs at my dumb jokes even when they're not funny, and who somehow always knows what to say when I'm falling apart. Losing your smile, even for a little while, feels like something is missing in my day.<br><br>
+    So take your time. Be mad. I'm not going anywhere. When you're ready, I'll be right here — no ego, no arguments, just me. And if it helps, there's chocolate waiting. 🍫<br><br>
+    — Always yours, Naman`
+  },
+  low: {
+    title: "Open when you feel low 🥺",
+    text: `Hey Haley,<br><br>
+    I know things feel heavy right now. Maybe you're tired, maybe you're overthinking, maybe you just don't feel like yourself. And that's okay. You don't have to be strong every single day. You don't have to pretend everything is fine when it's not.<br><br>
+    But I need you to remember something — you are so much stronger than you think. You've been through worse days and you came out of them, not just surviving, but still smiling, still being the goofy, dramatic, beautiful person you are. That's not luck. That's you.<br><br>
+    On the days you feel like you're not enough, I hope you remember that you are more than enough. You are someone's favorite person. You are someone's safe place. You are someone's reason to smile. And that someone is me.<br><br>
+    Take a deep breath. Drink some water. One step at a time, okay? I'm not going anywhere. You don't have to go through this alone. 🤍<br><br>
+    — Always here, Naman`
+  },
+  christmas: {
+    title: "Open on Christmas 🎄",
+    text: `Merry Christmas, Haley! 🎅✨<br><br>
+    I've been thinking about what to write here for days, and honestly, no words feel big enough for what you mean to me. You came into my life and somehow made everything feel lighter, funnier, and a lot more chaotic — in the best way possible.<br><br>
+    You're the person I text when something good happens, the person I think of when a song feels too real, and the person I want to tell about my day even when there's nothing interesting to say. You're not just my friend. You're my favorite person, my safe place, and my permanent drama partner. 🎭<br><br>
+    This Christmas, I don't need anything from Santa. I already got the best gift — you. So this year, my only wish is that you stay happy, stay goofy, stay dramatic, and stay exactly who you are. Because who you are is my favorite person in the world.<br><br>
+    Thank you for being you. For every laugh, every fight, every late-night talk, and every memory we've made. Here's to a thousand more. 🎄💕<br><br>
+    — With all my heart, Naman`
+  }
 };
+let openedEnvs = new Set();
 document.querySelectorAll(".envelope").forEach(env => {
   env.addEventListener("click", () => {
     const key = env.dataset.env;
     const content = document.getElementById("envContent");
     content.innerHTML = `<strong>${envData[key].title}</strong><br><br>${envData[key].text}`;
     content.classList.add("show");
-  });
-});
-let openedEnvs = new Set();
-document.querySelectorAll(".envelope").forEach(env => {
-  env.addEventListener("click", () => {
-    openedEnvs.add(env.dataset.env);
+    env.classList.add("opened");
+    openedEnvs.add(key);
     if (openedEnvs.size >= 3) setTimeout(() => showSection("s9"), 2000);
   });
 });
-
+/* ===== SECTION 9: WHEEL ===== */
 const wheelCanvas = document.getElementById("wheelCanvas");
 const wCtx = wheelCanvas.getContext("2d");
 const spinBtn = document.getElementById("spinBtn");
@@ -1351,7 +1475,8 @@ spinBtn.addEventListener("click", () => {
     drawWheel(rot);
     if (t < 1) requestAnimationFrame(animate);
     else {
-      const prizeIndex = Math.floor(((Math.PI * 2 - (rot % (Math.PI * 2))) / (Math.PI * 2)) * wheelPrizes.length) % wheelPrizes.length;
+      const pointerAngle = (Math.PI*2 - (rot % (Math.PI*2)) + Math.PI/2) % (Math.PI*2);
+      const prizeIndex = Math.floor((pointerAngle / (Math.PI*2)) * wheelPrizes.length) % wheelPrizes.length;
       wheelResult.textContent = "🎉 You won: " + wheelPrizes[prizeIndex];
       spinning = false;
       spinBtn.textContent = "Spin again";
@@ -1361,6 +1486,7 @@ spinBtn.addEventListener("click", () => {
   requestAnimationFrame(animate);
 });
 
+/* ===== SECTION 10: VOICE ===== */
 const voiceBtn = document.getElementById("voiceBtn");
 const voiceStatus = document.getElementById("voiceStatus");
 let voiceStarted = false;
@@ -1368,7 +1494,7 @@ voiceBtn.addEventListener("click", async () => {
   if (voiceStarted) return;
   voiceStarted = true;
   voiceBtn.textContent = "🎤 Listening...";
-  voiceStatus.textContent = "Speak now!";
+  voiceStatus.textContent = "Speak now! (3 seconds)";
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     setTimeout(() => {
@@ -1384,6 +1510,7 @@ voiceBtn.addEventListener("click", async () => {
   }
 });
 
+/* ===== SECTION 11: TRAP ===== */
 const trapBtn = document.getElementById("trapBtn");
 const countdown = document.getElementById("countdown");
 let trapTriggered = false;
@@ -1405,15 +1532,17 @@ trapBtn.addEventListener("click", () => {
       if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
       setTimeout(() => {
         countdown.textContent = "😅 Just kidding! It's safe.";
-        setTimeout(() => showSection("s12"), 1500);
+        setTimeout(() => showSection("s12"), 2200);
       }, 1200);
     }
   }, 1000);
 });
 
+/* ===== SECTION 12: CERTIFICATE ===== */
 document.getElementById("certName").textContent = HER_NAME;
 document.getElementById("certNextBtn").addEventListener("click", () => showSection("s13"));
 
+/* ===== SECTION 13: DELIVERY ===== */
 const parcelBox = document.getElementById("parcelBox");
 const openParcelBtn = document.getElementById("openParcelBtn");
 const parcelContent = document.getElementById("parcelContent");
@@ -1431,7 +1560,7 @@ openParcelBtn.addEventListener("click", () => {
   }, 800);
 });
 braceletPhoto.addEventListener("click", () => {
-  if (braceletPhoto.requestFullscreen) braceletPhoto.requestFullscreen();
+  document.getElementById("braceletLightbox").classList.add("show");
 });
 acceptDeliveryBtn.addEventListener("click", () => {
   deliveryMsg.textContent = "Delivery accepted! Naman is keeping this forever 😏💝";
@@ -1455,10 +1584,10 @@ cancelDeliveryBtn.addEventListener("click", () => {
 });
 deliveryNextBtn.addEventListener("click", () => showSection("s14"));
 
+/* ===== SECTION 14: TIC TAC TOE WITH CHEATING POPUP ===== */
 const tttCells = document.querySelectorAll(".ttt-cell");
 const tttRoundText = document.getElementById("tttRoundText");
 const tttStatus = document.getElementById("tttStatus");
-const tttNextRoundBtn = document.getElementById("tttNextRoundBtn");
 let tttRound = 1;
 let tttBoardState = ["","","","","","","","",""];
 let tttPlayerTurn = true;
@@ -1469,7 +1598,6 @@ function tttReset(round) {
   tttPlayerTurn = true; tttGameOver = false; tttRound = round;
   tttRoundText.textContent = `Round ${round} of 3`;
   tttStatus.textContent = round === 1 ? "Your turn! Tap a box 😊" : round === 2 ? "Your turn again! 😏" : "Final round — good luck! 😈";
-  tttNextRoundBtn.style.display = "none";
   tttCells.forEach(c => { c.textContent = ""; c.classList.remove("x","o","win","disabled"); });
 }
 function tttCheckWinner() {
@@ -1485,12 +1613,7 @@ function tttEndRound(result) {
   tttCells.forEach(c => c.classList.add("disabled"));
   if (result.pattern) result.pattern.forEach(i => tttCells[i].classList.add("win"));
   if (result.winner === "X") {
-    tttStatus.textContent = `🎉 You won Round ${tttRound}!`;
-    if (tttRound < 3) {
-      tttNextRoundBtn.style.display = "inline-block";
-      tttNextRoundBtn.textContent = "Next Round ➡";
-      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
-    } else { tttStatus.textContent = "🎉 You won!"; setTimeout(() => showSection("s15"), 1800); }
+    showCheatingPopup();
   } else if (result.winner === "O") {
     tttStatus.textContent = `😈 I won Round ${tttRound}!`;
     if (tttRound === 3) {
@@ -1499,22 +1622,61 @@ function tttEndRound(result) {
         p.className = "mini-popup";
         p.style.left = "50%"; p.style.top = "50%";
         p.style.transform = "translate(-50%,-50%)";
-        p.style.maxWidth = "260px"; p.style.zIndex = "900";
+        p.style.maxWidth = "280px"; p.style.zIndex = "900";
+        p.style.fontSize = "1rem";
         p.innerHTML = `Just forgot about it... let's move on to next 😏<br><button>Okay ➡</button>`;
         p.querySelector("button").addEventListener("click", () => { p.remove(); showSection("s15"); });
         document.body.appendChild(p);
       }, 600);
     } else {
-      tttNextRoundBtn.style.display = "inline-block";
-      tttNextRoundBtn.textContent = "Next Round ➡";
-      tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+      const p = document.createElement("div");
+      p.className = "mini-popup";
+      p.style.left = "50%"; p.style.top = "50%";
+      p.style.transform = "translate(-50%,-50%)";
+      p.style.maxWidth = "280px"; p.style.zIndex = "900";
+      p.innerHTML = `I won Round ${tttRound}! 😈<br><button>Next Round ➡</button>`;
+      p.querySelector("button").addEventListener("click", () => { p.remove(); tttReset(tttRound + 1); });
+      document.body.appendChild(p);
     }
   } else if (result.winner === "draw") {
     tttStatus.textContent = "It's a draw! 🤝";
-    tttNextRoundBtn.style.display = "inline-block";
-    tttNextRoundBtn.textContent = "Next Round ➡";
-    tttNextRoundBtn.onclick = () => tttReset(tttRound + 1);
+    if (tttRound === 3) {
+      setTimeout(() => showSection("s15"), 1200);
+    } else {
+      const p = document.createElement("div");
+      p.className = "mini-popup";
+      p.style.left = "50%"; p.style.top = "50%";
+      p.style.transform = "translate(-50%,-50%)";
+      p.style.maxWidth = "280px"; p.style.zIndex = "900";
+      p.innerHTML = `Draw! 🤝<br><button>Next Round ➡</button>`;
+      p.querySelector("button").addEventListener("click", () => { p.remove(); tttReset(tttRound + 1); });
+      document.body.appendChild(p);
+    }
   }
+}
+function showCheatingPopup() {
+  const p = document.createElement("div");
+  p.className = "mini-popup";
+  p.style.left = "50%"; p.style.top = "50%";
+  p.style.transform = "translate(-50%,-50%)";
+  p.style.maxWidth = "280px"; p.style.zIndex = "900";
+  p.style.fontSize = "1rem";
+  p.style.textAlign = "center";
+  p.innerHTML = `
+    🚨 Cheating detected! 🚨<br><br>
+    <span style="font-size:0.9rem;font-weight:600;">You can't beat me that easily... but fine, you win 😏</span>
+    <br><br>
+    <button style="background:linear-gradient(135deg,#ff9ec4,#ff6b9d);color:#fff;border:3px solid #fff;border-radius:30px;padding:10px 20px;font-family:inherit;font-weight:bold;font-size:0.9rem;cursor:pointer;box-shadow:0 4px 0 rgba(255,107,157,0.4);">Skip ⏭️</button>
+  `;
+  p.querySelector("button").addEventListener("click", () => {
+    p.remove();
+    if (tttRound < 3) {
+      tttReset(tttRound + 1);
+    } else {
+      showSection("s15");
+    }
+  });
+  document.body.appendChild(p);
 }
 function tttBotMove() {
   const empty = tttBoardState.map((v,i) => v === "" ? i : -1).filter(i => i !== -1);
@@ -1570,6 +1732,7 @@ tttCells.forEach(cell => {
   });
 });
 tttReset(1);
+/* ===== SECTION 15: BREAK ===== */
 const dropArea = document.getElementById("dropArea");
 for (let i = 0; i < 8; i++) {
   const d = document.createElement("div");
@@ -1584,7 +1747,7 @@ document.getElementById("reelNextBtn").addEventListener("click", () => showSecti
 document.getElementById("reel2NextBtn").addEventListener("click", () => showSection("s18"));
 document.getElementById("songNextBtn").addEventListener("click", () => showSection("s19"));
 
-/* 19. ADORABLE NUISANCE ZONE — 30 HEART-TOUCHING TAP LINES */
+/* ===== SECTION 19: ADORABLE NUISANCE ZONE ===== */
 let tapCount = 0;
 const tapMessages = [
   "Seriously? Again? 😏",
@@ -1625,7 +1788,6 @@ document.getElementById("tapCounterBtn").addEventListener("click", () => {
   document.getElementById("tapCounterText").textContent = `Taps: ${tapCount} — ${msg}`;
   if (navigator.vibrate) navigator.vibrate(50);
 });
-
 document.getElementById("fakeErrorBtn").addEventListener("click", () => {
   const errors = ["⚠️ Error 404: Cuteness not found — oh wait, it's you! 😅","⚠️ System overload: Too much drama detected 🎭","⚠️ Warning: Overthinking detected. Please smile to continue 😊"];
   document.getElementById("fakeErrorText").textContent = errors[Math.floor(Math.random() * errors.length)];
@@ -1650,8 +1812,7 @@ document.getElementById("shakeBtn").addEventListener("click", () => {
   setTimeout(() => document.body.classList.remove("screen-shake"), 500);
 });
 document.getElementById("nuisanceNextBtn").addEventListener("click", () => showSection("s20"));
-
-/* 20. MCQ EXAM */
+/* ===== SECTION 20: MCQ EXAM (SIDE-BY-SIDE) ===== */
 const mcqData = [
   { q: "Who won the wrestling match?", correct: "Naman" },
   { q: "Who is stronger?", correct: "Naman" },
@@ -1671,23 +1832,21 @@ function loadMcq() {
   document.getElementById("mcqQuestion").textContent = q.q;
   document.getElementById("mcqFeedback").textContent = "";
   const opts = document.getElementById("mcqOptions");
-  opts.innerHTML = ""; opts.style.minHeight = "120px";
+  opts.innerHTML = ""; opts.style.minHeight = "140px";
   const wrong = q.correct === "Naman" ? "Haley" : "Naman";
   [q.correct, wrong].forEach(label => {
     const btn = document.createElement("button");
     btn.className = "mcq-opt"; btn.textContent = label;
     if (label === wrong) {
       btn.classList.add("runner");
-      btn.style.left = "50%"; btn.style.top = "50%";
-      btn.style.transform = "translate(-50%,-50%)";
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
         const rect = opts.getBoundingClientRect();
+        btn.style.position = "absolute";
         const maxX = rect.width - btn.offsetWidth - 5;
         const maxY = rect.height - btn.offsetHeight - 5;
         btn.style.left = Math.random() * maxX + "px";
         btn.style.top = Math.random() * maxY + "px";
-        btn.style.transform = "none";
         document.getElementById("mcqFeedback").textContent = "Wrong option runs away! Try the other one 😏";
         document.getElementById("mcqFeedback").style.color = "#ff6b9d";
       });
@@ -1739,7 +1898,7 @@ document.getElementById("mcqRetryBtn").addEventListener("click", () => {
 document.getElementById("mcqNextBtn").addEventListener("click", () => showSection("s21"));
 loadMcq();
 
-/* 21. TIMER */
+/* ===== SECTION 21: TIMER ===== */
 const startDate = new Date(FRIENDSHIP_START);
 function updateTimer() {
   const now = new Date();
@@ -1753,13 +1912,13 @@ updateTimer();
 setInterval(updateTimer, 1000);
 document.getElementById("timerNextBtn").addEventListener("click", () => showSection("s22"));
 
-/* 22. WHATSAPP */
+/* ===== SECTION 22: WHATSAPP ===== */
 document.getElementById("waBtn").addEventListener("click", () => {
   const msg = document.getElementById("waText").value.trim() || "OMG this website is the best! 😂";
-  window.open(`https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  window.location.href = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
 });
 
-/* INSTAGRAM EMBED */
+/* ===== INSTAGRAM EMBED ===== */
 const igScript = document.createElement("script");
 igScript.async = true;
 igScript.src = "//www.instagram.com/embed.js";
@@ -1768,6 +1927,5 @@ window.addEventListener("load", () => {
   if (window.instgrm) window.instgrm.Embeds.process();
 });
 </script>
-
 </body>
 </html>
